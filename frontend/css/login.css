@@ -1,25 +1,19 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
-    --paper: #f0f4f9;
+    --paper: #f1f5f9;
     --card: #ffffff;
     --ink: #0f172a;
     --ink-soft: #475569;
-    --line: #d8e2ec;
-    --navy: #0f4c81;
-    --navy-dark: #0a3156;
-    --navy-dim: rgba(15, 76, 129, 0.08);
-    --navy-ring: rgba(15, 76, 129, 0.22);
-    --sky: #38bdf8;
-    --teal: #0f4c81;
-    --teal-dark: #0a3156;
-    --teal-dim: rgba(15, 76, 129, 0.08);
-    --teal-ring: rgba(15, 76, 129, 0.22);
-    --blue: #0f4c81;
-    --blue-dark: #0a3156;
+    --line: #cbd5e1;
+    --line-subtle: #e2e8f0;
+    --teal: #0f766e;
+    --teal-dark: #115e59;
+    --teal-dim: rgba(15, 118, 110, 0.08);
+    --teal-ring: rgba(15, 118, 110, 0.18);
     --mono: ui-monospace, 'SF Mono', 'Cascadia Code', 'Roboto Mono', monospace;
-    --sans: -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
-    --display: 'Space Grotesk', var(--sans);
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    --display: var(--sans);
 }
 
 * {
@@ -31,37 +25,24 @@
 html, body {
     font-family: var(--sans);
     color: var(--ink);
-    background: linear-gradient(160deg, #f0f4f9 0%, #e8eef6 50%, #f6f9fc 100%);
+    background-color: var(--paper);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     padding: 32px 20px;
-    position: relative;
-    overflow-x: hidden;
-}
-
-/* Canvas com cápsulas/cruzes hospitalares a flutuar */
-#cne-bg-canvas {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
-    pointer-events: none;
+    -webkit-font-smoothing: antialiased;
 }
 
 .topo-links {
     width: 100%;
-    max-width: 420px;
+    max-width: 412px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 14px;
     font-size: 13.5px;
-    position: relative;
-    z-index: 1;
 }
 
 .topo-links a {
@@ -72,37 +53,18 @@ html, body {
 }
 
 .topo-links a:hover {
-    color: var(--navy);
-}
-
-@keyframes entrarCartao {
-    from {
-        opacity: 0;
-        transform: translateY(16px) scale(0.985);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .card {
-        animation: none !important;
-    }
+    color: var(--teal);
 }
 
 .card {
     width: 100%;
-    max-width: 420px;
+    max-width: 412px;
     background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    box-shadow: 0 24px 60px -24px rgba(15, 76, 129, 0.20), 0 2px 8px rgba(15, 23, 42, 0.04);
+    border: 1px solid var(--line-subtle);
+    border-top: 3px solid var(--teal);
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
     overflow: hidden;
-    position: relative;
-    z-index: 1;
-    animation: entrarCartao 0.55s cubic-bezier(.16, .8, .3, 1) both;
 }
 
 .card-strip {
@@ -110,7 +72,7 @@ html, body {
     align-items: center;
     justify-content: space-between;
     padding: 16px 24px;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--line-subtle);
     background: #ffffff;
 }
 
@@ -118,27 +80,27 @@ html, body {
     display: flex;
     align-items: center;
     gap: 9px;
-    font-family: var(--display);
-    font-weight: 600;
+    font-weight: 700;
     font-size: 15px;
     letter-spacing: -0.01em;
+    color: var(--ink);
 }
 
 .wordmark .glyph {
     width: 26px;
     height: 26px;
-    border-radius: 7px;
-    background: var(--navy-dim);
+    border-radius: 6px;
+    background: var(--teal-dim);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--navy);
+    color: var(--teal);
     flex-shrink: 0;
 }
 
 .wordmark .glyph svg {
-    width: 16px;
-    height: 16px;
+    width: 15px;
+    height: 15px;
 }
 
 .strip-meta {
@@ -150,14 +112,13 @@ html, body {
 }
 
 .card-body {
-    padding: 30px 28px 28px;
+    padding: 28px 26px 26px;
 }
 
 .heading {
-    font-family: var(--display);
-    font-weight: 600;
-    font-size: 24px;
-    letter-spacing: -0.01em;
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: -0.015em;
     margin-bottom: 6px;
     color: var(--ink);
 }
@@ -165,7 +126,7 @@ html, body {
 .subheading {
     font-size: 13.5px;
     color: var(--ink-soft);
-    margin-bottom: 24px;
+    margin-bottom: 22px;
     line-height: 1.5;
 }
 
@@ -178,14 +139,12 @@ html, body {
     font-size: 12px;
     font-weight: 600;
     color: var(--ink-soft);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    margin-bottom: 7px;
+    margin-bottom: 6px;
     transition: color 0.15s;
 }
 
 .field:has(input:focus) label {
-    color: var(--navy);
+    color: var(--teal);
 }
 
 .input-wrap {
@@ -212,12 +171,12 @@ html, body {
 
 .field input {
     width: 100%;
-    padding: 11px 13px 11px 38px;
-    font-size: 15px;
+    padding: 10px 12px 10px 38px;
+    font-size: 14.5px;
     font-family: var(--sans);
     color: var(--ink);
     border: 1px solid var(--line);
-    border-radius: 8px;
+    border-radius: 7px;
     background: var(--card);
     transition: border-color 0.15s, box-shadow 0.15s;
 }
@@ -228,12 +187,12 @@ html, body {
 
 .field input:focus {
     outline: none;
-    border-color: var(--navy);
-    box-shadow: 0 0 0 3px var(--navy-ring);
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px var(--teal-ring);
 }
 
 .field input:focus ~ .field-icon {
-    color: var(--navy);
+    color: var(--teal);
 }
 
 .pwd-wrap {
@@ -254,7 +213,7 @@ html, body {
     border: none;
     cursor: pointer;
     color: var(--ink-soft);
-    font-size: 16px;
+    font-size: 14px;
     padding: 4px;
     line-height: 1;
     transition: opacity 0.15s;
@@ -269,7 +228,7 @@ html, body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin: 6px 0 22px;
+    margin: 6px 0 20px;
     font-size: 13px;
     color: var(--ink-soft);
 }
@@ -285,12 +244,12 @@ html, body {
 .linha-opcoes input {
     width: 15px;
     height: 15px;
-    accent-color: var(--navy);
+    accent-color: var(--teal);
     cursor: pointer;
 }
 
 .linha-opcoes a {
-    color: var(--navy);
+    color: var(--teal);
     text-decoration: none;
     font-weight: 600;
 }
@@ -302,18 +261,16 @@ html, body {
 .btn-primary,
 .btn-entrar {
     width: 100%;
-    padding: 12px;
-    background: var(--navy);
-    color: white;
+    padding: 11px 14px;
+    background: var(--teal);
+    color: #ffffff;
     border: none;
-    border-radius: 8px;
-    font-family: var(--display);
+    border-radius: 7px;
+    font-family: var(--sans);
     font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    font-weight: 600;
     cursor: pointer;
-    transition: background 0.15s, transform 0.05s, box-shadow 0.15s;
+    transition: background 0.15s;
     margin-top: 4px;
     display: flex;
     align-items: center;
@@ -324,20 +281,13 @@ html, body {
 
 .btn-primary:hover,
 .btn-entrar:hover {
-    background: var(--navy-dark);
-    box-shadow: 0 6px 16px -6px rgba(15, 76, 129, 0.45);
-}
-
-.btn-primary:active,
-.btn-entrar:active {
-    transform: scale(0.99);
+    background: var(--teal-dark);
 }
 
 .btn-primary:disabled,
 .btn-entrar:disabled {
     opacity: 0.7;
     cursor: default;
-    box-shadow: none;
 }
 
 .error-box,
@@ -346,36 +296,26 @@ html, body {
     border: 1px solid #fecaca;
     color: #991b1b;
     font-size: 13px;
-    padding: 10px 13px;
-    border-radius: 8px;
+    padding: 10px 12px;
+    border-radius: 7px;
     margin-bottom: 18px;
-    animation: shake 0.4s;
-}
-
-@keyframes shake {
-    10%, 90% { transform: translateX(-1px); }
-    20%, 80% { transform: translateX(2px); }
-    30%, 50%, 70% { transform: translateX(-4px); }
-    40%, 60% { transform: translateX(4px); }
 }
 
 .signup-note {
     text-align: center;
     font-size: 13.5px;
     color: var(--ink-soft);
-    margin-top: 22px;
+    margin-top: 20px;
 }
 
 .signup-note a {
-    color: var(--navy);
+    color: var(--teal);
     font-weight: 600;
     text-decoration: none;
-    border-bottom: 1px solid var(--navy-ring);
-    transition: border-color 0.15s;
 }
 
 .signup-note a:hover {
-    border-bottom-color: var(--navy);
+    text-decoration: underline;
 }
 
 .nota-legal {
@@ -397,8 +337,6 @@ html, body {
     color: var(--ink-soft);
     text-align: center;
     margin-top: 20px;
-    position: relative;
-    z-index: 1;
 }
 
 @media (max-width: 440px) {
@@ -412,6 +350,6 @@ html, body {
         padding: 24px 20px 22px;
     }
     .heading {
-        font-size: 22px;
+        font-size: 20px;
     }
 }

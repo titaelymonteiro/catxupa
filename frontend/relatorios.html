@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Relatórios - Farmácia CV</title>
+    <title>Relatórios — Farmácia CV</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -165,7 +165,7 @@
 
     <aside class="sidebar">
         <div class="sidebar-brand mb-4">
-            <span class="fs-4">💊 Farmácia CV</span>
+            <span class="fs-5">💊 Farmácia CV</span>
         </div>
         <ul class="sidebar-nav">
             <li><a href="dashboard.html"><span class="nav-icon">📊</span> Dashboard</a></li>
@@ -175,19 +175,19 @@
             <li><a href="pedidos.html"><span class="nav-icon">🛒</span> Pedidos Online</a></li>
             <li><a href="clientes.html"><span class="nav-icon">🧑‍🤝‍🧑</span> Clientes</a></li>
             <li><a href="usuarios.html"><span class="nav-icon">👥</span> Utilizadores</a></li>
-            <li><a href="vendas.html"><span class="nav-icon">🛒</span> Vendas</a></li>
+            <li><a href="vendas.html"><span class="nav-icon">💳</span> Vendas</a></li>
             <li><a href="relatorios.html" class="active"><span class="nav-icon">📈</span> Relatórios</a></li>
             <li><a href="historico.html"><span class="nav-icon">🕒</span> Histórico</a></li>
         </ul>
     </aside>
 
-    <nav class="navbar navbar-dark bg-white shadow-sm main-navbar">
+    <nav class="navbar navbar-dark bg-white main-navbar">
         <div class="d-flex align-items-center gap-3">
             <button class="menu-toggle" title="Menu">☰</button>
-            <span class="navbar-brand fw-bold m-0 p-0">📈 Relatórios</span>
+            <span class="navbar-brand fw-bold m-0 p-0">Relatórios</span>
         </div>
         <div>
-            <button class="btn btn-sair btn-sm rounded-pill px-3" onclick="logout()">Sair</button>
+            <button class="btn btn-sair btn-sm px-3" onclick="logout()">Sair</button>
         </div>
     </nav>
 
@@ -195,7 +195,7 @@
 
         <!-- FILTROS -->
         <div class="card-box mb-4">
-            <h5 class="fw-bold mb-3">📅 Filtro por Período</h5>
+            <h5 class="fw-bold mb-3">Filtro por Período</h5>
             <div class="row g-3 align-items-end">
                 <div class="col-md-4">
                     <label class="form-label">Data Início</label>
@@ -207,9 +207,9 @@
                 </div>
                 <div class="col-md-4">
                     <div class="d-flex gap-2">
-                        <button class="btn btn-primary" onclick="init()">🔍 Filtrar</button>
-                        <button class="btn btn-success" onclick="exportarExcel()">📊 Excel</button>
-                        <button class="btn btn-danger" onclick="exportarPDF()">📕 PDF</button>
+                        <button class="btn btn-primary" onclick="init()">Filtrar</button>
+                        <button class="btn btn-success" onclick="exportarExcel()">Excel</button>
+                        <button class="btn btn-outline-danger" onclick="exportarPDF()">PDF</button>
                     </div>
                 </div>
             </div>
@@ -219,7 +219,7 @@
         <div class="row g-4 mb-4">
             <div class="col-md-7">
                 <div class="card-box h-100">
-                    <h6 class="fw-bold mb-3">📈 Desempenho de Vendas</h6>
+                    <h6 class="fw-bold mb-3">Desempenho de Vendas</h6>
                     <table class="table table-sm">
                         <thead class="table-light">
                             <tr>
@@ -235,7 +235,7 @@
                             </tr>
                         </tbody>
                         <tfoot>
-                            <tr class="table-info fw-bold">
+                            <tr class="table-light fw-bold">
                                 <td colspan="3" class="text-end">SOMA TOTAL:</td>
                                 <td id="somaVendas" class="text-end">0 CVE</td>
                             </tr>
@@ -245,7 +245,7 @@
             </div>
             <div class="col-md-5">
                 <div class="card-box h-100">
-                    <h6 class="fw-bold mb-3">🏆 Medicamentos Mais Vendidos</h6>
+                    <h6 class="fw-bold mb-3">Medicamentos Mais Vendidos</h6>
                     <canvas id="chartTop"></canvas>
                 </div>
             </div>
@@ -254,7 +254,7 @@
         <div class="row g-4">
             <div class="col-md-12">
                 <div class="card-box">
-                    <h6 class="fw-bold mb-3">👥 Vendas por Utilizador</h6>
+                    <h6 class="fw-bold mb-3">Vendas por Utilizador</h6>
                     <div class="row" id="containerUsers">
                         <!-- Gerado via JS -->
                     </div>
@@ -265,7 +265,7 @@
         <div class="row g-4 mt-1" id="areaMargem" style="display:none;">
             <div class="col-md-12">
                 <div class="card-box">
-                    <h6 class="fw-bold mb-3">💰 Margem de Lucro <span class="badge bg-secondary">Só admin</span></h6>
+                    <h6 class="fw-bold mb-3">Margem de Lucro <span class="badge bg-secondary">Só admin</span></h6>
                     <p class="text-muted small">Calculada com o preço de custo atual de cada medicamento — se o custo mudou desde a venda, o valor aqui reflete o custo de hoje, não o de quando a venda foi feita.</p>
 
                     <div class="row g-3 mb-3">
@@ -319,7 +319,7 @@
         <div class="row g-4 mt-1" id="areaReceitas" style="display:none;">
             <div class="col-md-12">
                 <div class="card-box">
-                    <h6 class="fw-bold mb-3">🔒 Auditoria de Receitas Médicas <span class="badge bg-secondary">Só admin</span></h6>
+                    <h6 class="fw-bold mb-3">Auditoria de Receitas Médicas <span class="badge bg-secondary">Só admin</span></h6>
                     <p class="text-muted small">Todas as vendas de medicamentos que exigem receita médica, com o número da receita e o médico prescritor registados.</p>
 
                     <div class="table-responsive">
@@ -390,7 +390,7 @@
 
             const avisoEl = document.getElementById("avisoSemCusto");
             if (dados.resumo.unidades_sem_custo_definido > 0) {
-                avisoEl.innerText = `⚠️ ${dados.resumo.unidades_sem_custo_definido} unidade(s) vendida(s) sem preço de custo definido no medicamento — o custo dessas unidades entra como 0, o que pode inflacionar a margem mostrada. Define o preço de custo em Medicamentos para valores mais rigorosos.`;
+                avisoEl.innerText = `${dados.resumo.unidades_sem_custo_definido} unidade(s) vendida(s) sem preço de custo definido no medicamento — o custo dessas unidades entra como 0, o que pode inflacionar a margem mostrada. Define o preço de custo em Medicamentos para valores mais rigorosos.`;
                 avisoEl.classList.remove("d-none");
             } else {
                 avisoEl.classList.add("d-none");
@@ -499,7 +499,7 @@
                     labels: labels.length ? labels : ["Sem dados"],
                     datasets: [{
                         data: values.length ? values : [1],
-                        backgroundColor: ["#0d6efd", "#198754", "#fd7e14", "#dc3545", "#6f42c1"]
+                        backgroundColor: ["#0f766e", "#0284c7", "#d97706", "#475569", "#0d9488"]
                     }]
                 },
                 options: { plugins: { legend: { position: 'bottom' } } }
@@ -522,7 +522,7 @@
                         <div class="p-3 border rounded text-center">
                             <div class="fw-bold">${u.criado_por || "—"}</div>
                             <div class="text-muted small">${u.n_vendas} vendas</div>
-                            <div class="text-primary fw-bold mt-1">${u.total_valor.toLocaleString('pt-CV')} CVE</div>
+                            <div class="fw-bold mt-1" style="color:var(--teal);">${u.total_valor.toLocaleString('pt-CV')} CVE</div>
                         </div>
                     </div>
                 `;

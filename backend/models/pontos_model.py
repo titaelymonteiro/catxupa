@@ -39,7 +39,7 @@ def obter_saldo(cliente_id: int) -> int:
     conn = get_connection()
     try:
         row = conn.execute(
-            "SELECT pontos_fidelidade FROM clientes WHERE id = ?", (cliente_id,)
+            "SELECT pontos_fidelidade FROM clientes WHERE id = %s", (cliente_id,)
         ).fetchone()
         return row["pontos_fidelidade"] if row else 0
     finally:
@@ -53,10 +53,10 @@ def listar_historico(cliente_id: int, limite: int = 100) -> list:
         rows = conn.execute(
             """SELECT id, tipo, pontos, motivo, venda_id, criado_em
                FROM pontos_historico
-               WHERE cliente_id = ?
+               WHERE cliente_id = %s
                ORDER BY id DESC
-               LIMIT ?""",
-            (cliente_id, limite)
+               LIMIT %s""",
+            (cliente_id, limite),
         ).fetchall()
         return [dict(r) for r in rows]
     finally:

@@ -49,7 +49,8 @@
         <div class="d-flex justify-content-between align-items-center mb-3">
             <h4 class="fw-bold text-secondary mb-0">💊 Gestão de Medicamentos</h4>
             <div class="d-flex gap-2">
-                <button class="btn btn-outline-success" onclick="exportarCSV('/exportar/medicamentos', 'medicamentos.csv')">⬇️ Exportar CSV</button>
+                <button class="btn btn-outline-success"
+                    onclick="exportarCSV('/exportar/medicamentos', 'medicamentos.csv')">⬇️ Exportar CSV</button>
                 <button class="btn btn-primary" data-bs-toggle="collapse" data-bs-target="#formAdicionar">
                     ➕ Adicionar
                 </button>
@@ -69,8 +70,8 @@
                             step="0.01">
                     </div>
                     <div class="col-md-2">
-                        <input id="precoCusto" type="number" class="form-control" placeholder="Preço custo (CVE)" min="0"
-                            step="0.01">
+                        <input id="precoCusto" type="number" class="form-control" placeholder="Preço custo (CVE)"
+                            min="0" step="0.01">
                     </div>
                     <div class="col-md-1">
                         <input id="estoque" type="number" class="form-control" placeholder="Estoque" min="0">
@@ -221,24 +222,73 @@
             document.getElementById("tabela").innerHTML = html;
         }
 
+
         async function carregar() {
-            renderSkeleton();
+            const tabela = document.getElementById("tabela");
+
+            tabela.innerHTML = `
+        <tr>
+            <td colspan="8" class="text-center py-4">
+                A carregar medicamentos...
+            </td>
+        </tr>
+    `;
+
             try {
-                const res = await fetch(`${API_URL}/medicamentos`, {
-                    headers: { "Authorization": "Bearer " + token }
+                const resposta = await fetch(`${API_URL}/medicamentos`, {
+                    method: "GET",
+                    headers: {
+                        "Authorization": `Bearer ${token}`,
+                        "Accept": "application/json"
+                    }
                 });
 
-                if (res.status === 401) { window.location.href = "login.html"; return; }
+                if (!resposta.ok) {
+                    const erro = await resposta.text();
+                    console.error("Erro da API:", resposta.status, erro);
 
-                medicamentosTodos = await res.json();
+                    tabela.innerHTML = `
+                <tr>
+                    <td colspan="8" class="text-center text-danger">
+                        Não foi possível carregar os medicamentos.
+                        Código: ${resposta.status}
+                    </td>
+                </tr>
+            `;
+                    return;
+                }
+
+                const dados = await resposta.json();
+
+                console.log("Medicamentos recebidos:", dados);
+
+                if (!Array.isArray(dados)) {
+                    console.error("A API não devolveu uma lista:", dados);
+                    return;
+                }
+
+                medicamentosTodos = dados;
                 window._meds = {};
-                medicamentosTodos.forEach(m => window._meds[m.id] = m);
+
+                dados.forEach(m => {
+                    window._meds[m.id] = m;
+                });
+
                 paginaAtual = 1;
                 renderTabela(medicamentosTodos);
 
-            } catch (err) {
-                console.error(err);
-                mostrarMensagem("Erro de ligação com o servidor.", "danger");
+                console.log("Total de medicamentos apresentados:", dados.length);
+
+            } catch (erro) {
+                console.error("Falha ao carregar medicamentos:", erro);
+
+                tabela.innerHTML = `
+            <tr>
+                <td colspan="8" class="text-center text-danger">
+                    Erro ao comunicar com o servidor.
+                </td>
+            </tr>
+        `;
             }
         }
 

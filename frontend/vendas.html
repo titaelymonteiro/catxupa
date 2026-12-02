@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vendas - Farmácia CV</title>
+    <title>Vendas — Farmácia CV</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/config.js"></script>
@@ -16,7 +16,7 @@
 
     <aside class="sidebar">
         <div class="sidebar-brand mb-4">
-            <span class="fs-4">💊 Farmácia CV</span>
+            <span class="fs-5">💊 Farmácia CV</span>
         </div>
         <ul class="sidebar-nav">
             <li><a href="dashboard.html"><span class="nav-icon">📊</span> Dashboard</a></li>
@@ -26,19 +26,19 @@
             <li><a href="pedidos.html"><span class="nav-icon">🛒</span> Pedidos Online</a></li>
             <li><a href="clientes.html"><span class="nav-icon">🧑‍🤝‍🧑</span> Clientes</a></li>
             <li><a href="usuarios.html"><span class="nav-icon">👥</span> Utilizadores</a></li>
-            <li><a href="vendas.html" class="active"><span class="nav-icon">🛒</span> Vendas</a></li>
+            <li><a href="vendas.html" class="active"><span class="nav-icon">💳</span> Vendas</a></li>
             <li><a href="relatorios.html"><span class="nav-icon">📈</span> Relatórios</a></li>
             <li><a href="historico.html"><span class="nav-icon">🕒</span> Histórico</a></li>
         </ul>
     </aside>
 
-    <nav class="navbar navbar-dark bg-white shadow-sm main-navbar">
+    <nav class="navbar navbar-dark bg-white main-navbar">
         <div class="d-flex align-items-center gap-3">
             <button class="menu-toggle" title="Menu">☰</button>
-            <span class="navbar-brand fw-bold m-0 p-0">🛒 Vendas</span>
+            <span class="navbar-brand fw-bold m-0 p-0">Vendas</span>
         </div>
         <div>
-            <button class="btn btn-sair btn-sm rounded-pill px-3" onclick="logout()">Sair</button>
+            <button class="btn btn-sair btn-sm px-3" onclick="logout()">Sair</button>
         </div>
     </nav>
 
@@ -66,17 +66,18 @@
         </div>
 
         <div class="card-box mb-4">
-            <h5 class="fw-bold mb-3">🛒 Nova Venda</h5>
+            <h5 class="fw-bold mb-3">Nova Venda</h5>
 
             <div class="row g-2 mb-3">
                 <div class="col-md-6">
-                    <label class="form-label">Cliente</label>
+                
                     <select id="clienteSelect" class="form-select" onchange="onClienteChange()">
                         <option value="">Cliente Geral (sem registo)</option>
                     </select>
+                    <div id="avisoCliente" class="text-danger small mt-1 d-none"></div>
                 </div>
                 <div class="col-md-6 d-none" id="areaFidelidadeVenda">
-                    <label class="form-label">⭐ Resgatar pontos (saldo: <span id="saldoPontosVenda">0</span>)</label>
+                    <label class="form-label">Resgatar pontos (saldo: <span id="saldoPontosVenda">0</span>)</label>
                     <div class="input-group">
                         <input type="number" id="pontosResgatar" class="form-control" min="0" value="0" oninput="atualizarDescontoPontos()">
                         <span class="input-group-text" id="descontoPontosTexto">= 0 CVE</span>
@@ -86,6 +87,9 @@
 
             <h6 class="fw-semibold mb-2">Adicionar Medicamento</h6>
             <div id="avisoMed" class="alert alert-warning py-2 px-3 small d-none" role="alert"></div>
+            <div class="row g-2 mb-2">
+           
+            </div>
             <div class="row g-2 mb-3">
                 <div class="col-md-5">
                     <select id="selMed" class="form-select" onchange="preencherPreco()">
@@ -99,13 +103,13 @@
                     <input id="selQtd" type="number" class="form-control" placeholder="Qtd" min="1" value="1">
                 </div>
                 <div class="col-md-3">
-                    <button class="btn btn-primary w-100" onclick="adicionarItem()">➕ Adicionar</button>
+                    <button class="btn btn-primary w-100" onclick="adicionarItem()">+ Adicionar</button>
                 </div>
             </div>
 
             <div class="row g-2 mb-3 d-none" id="areaReceita">
                 <div class="col-12">
-                    <div class="alert alert-warning py-2 px-3 mb-2 small">🔒 Este medicamento exige receita médica.</div>
+                    <div class="alert alert-warning py-2 px-3 mb-2 small">Este medicamento exige receita médica.</div>
                 </div>
                 <div class="col-md-6">
                     <input id="selReceitaNumero" class="form-control" placeholder="Nº da receita (obrigatório)">
@@ -132,7 +136,7 @@
                         </tr>
                     </tbody>
                     <tfoot>
-                        <tr class="table-primary fw-bold">
+                        <tr class="table-light fw-bold">
                             <td colspan="3" class="text-end">TOTAL:</td>
                             <td id="totalVenda">0 CVE</td>
                             <td></td>
@@ -143,12 +147,12 @@
 
             <div id="msgVenda" class="alert d-none"></div>
 
-            <h6 class="fw-semibold mb-2 mt-4">💳 Forma de Pagamento</h6>
+            <h6 class="fw-semibold mb-2 mt-4">Forma de Pagamento</h6>
             <div class="row g-2 mb-2">
                 <div class="col-md-4">
                     <select id="selMetodo" class="form-select">
-                        <option value="cartao24">💳 Cartão 24</option>
-                        <option value="visa">💳 Visa</option>
+                        <option value="cartao24">Cartão 24</option>
+                        <option value="visa">Visa</option>
                     </select>
                 </div>
                 <div class="col-md-3">
@@ -156,7 +160,7 @@
                         step="0.01">
                 </div>
                 <div class="col-md-3">
-                    <button class="btn btn-outline-primary w-100" onclick="adicionarPagamento()">➕ Adicionar</button>
+                    <button class="btn btn-outline-primary w-100" onclick="adicionarPagamento()">+ Adicionar</button>
                 </div>
             </div>
 
@@ -177,15 +181,16 @@
             </div>
 
             <div class="d-flex gap-2">
-                <button class="btn btn-success px-4" onclick="finalizarVenda()">✅ Finalizar Venda</button>
-                <button class="btn btn-outline-secondary" onclick="limparVenda()">🗑️ Limpar</button>
+                <button class="btn btn-primary px-4" onclick="finalizarVenda()">Finalizar Venda</button>
+                <button class="btn btn-outline-secondary" onclick="limparVenda()">Limpar</button>
             </div>
         </div>
 
         <div class="card-box">
             <div class="d-flex justify-content-between align-items-center mb-3">
-                <h5 class="fw-bold mb-0">📋 Histórico de Vendas</h5>
-                <button class="btn btn-outline-success btn-sm" onclick="exportarCSV('/exportar/vendas', 'vendas.csv')">⬇️ Exportar CSV</button>
+                <h5 class="fw-bold mb-0">Histórico de Vendas</h5>
+                <button class="btn btn-outline-primary btn-sm"
+                    onclick="exportarCSV('/exportar/vendas', 'vendas.csv')">Exportar CSV</button>
             </div>
             <div class="table-responsive">
                 <table class="table table-hover align-middle">
@@ -217,12 +222,12 @@
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">🧾 Detalhes da Venda</h5>
+                    <h5 class="modal-title">Detalhes da Venda</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body" id="modalDetalhesBody"></div>
                 <div class="modal-footer">
-                    <button class="btn btn-outline-secondary" onclick="imprimirRecibo()">🖨️ Imprimir recibo</button>
+                    <button class="btn btn-outline-secondary" onclick="imprimirRecibo()">Imprimir recibo</button>
                     <button class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
                 </div>
             </div>
@@ -237,48 +242,105 @@
         let clientes = [];
         let itensVenda = [];
         let pagamentosVenda = [];
-        let vendaAtual = null;   // venda mostrada no modal de detalhes (para imprimir)
+        let vendaAtual = null;
         let clienteSelecionadoId = null;
         let clienteSelecionadoNome = "Cliente Geral";
 
+        function sairPorSessaoExpirada() {
+            localStorage.removeItem("token");
+            window.location.href = "login.html";
+        }
+
         async function init() {
-            await carregarMedicamentos();
-            await carregarClientes();
-            await carregarResumo();
-            await carregarHistorico();
+            await Promise.allSettled([
+                carregarMedicamentos(),
+                carregarClientes(),
+                carregarResumo(),
+                carregarHistorico()
+            ]);
+        }
+
+        function renderSelectClientes(lista, valorAtual = "") {
+            const sel = document.getElementById("clienteSelect");
+            sel.innerHTML = '<option value="">Cliente Geral (sem registo)</option>';
+            lista.forEach(c => {
+                const opt = document.createElement("option");
+                opt.value = c.id;
+                opt.textContent = c.telefone ? `${c.nome} (${c.telefone})` : c.nome;
+                opt.dataset.nome = c.nome;
+                sel.appendChild(opt);
+            });
+            if (valorAtual && Array.from(sel.options).some(o => o.value === String(valorAtual))) {
+                sel.value = String(valorAtual);
+            }
+        }
+
+        function filtrarClientesVenda() {
+            const termo = (document.getElementById("buscaClienteVenda")?.value || "").toLowerCase().trim();
+            const sel = document.getElementById("clienteSelect");
+            const selecionado = sel.value;
+            const filtrados = termo
+                ? clientes.filter(c =>
+                    (c.nome || "").toLowerCase().includes(termo) ||
+                    (c.telefone || "").toLowerCase().includes(termo) ||
+                    (c.email || "").toLowerCase().includes(termo)
+                )
+                : clientes;
+            renderSelectClientes(filtrados, selecionado);
         }
 
         async function carregarClientes() {
-            const res = await fetch(`${API_URL}/clientes`, {
-                headers: { "Authorization": "Bearer " + token }
-            });
-            clientes = await res.json();
-
-            const sel = document.getElementById("clienteSelect");
-            sel.innerHTML = '<option value="">Cliente Geral (sem registo)</option>';
-            clientes.forEach(c => {
-                const opt = document.createElement("option");
-                opt.value = c.id;
-                opt.textContent = c.nome;
-                sel.appendChild(opt);
-            });
+            const aviso = document.getElementById("avisoCliente");
+            const mostrarAvisoCli = (txt) => {
+                if (!aviso) return;
+                if (txt) { aviso.textContent = txt; aviso.classList.remove("d-none"); }
+                else { aviso.classList.add("d-none"); }
+            };
+            try {
+                const res = await fetch(`${API_URL}/clientes`, {
+                    headers: { "Authorization": "Bearer " + token }
+                });
+                if (res.status === 401) { sairPorSessaoExpirada(); return; }
+                if (!res.ok) {
+                    mostrarAvisoCli("Não foi possível carregar os clientes existentes.");
+                    return;
+                }
+                const dados = await res.json();
+                if (!Array.isArray(dados)) {
+                    mostrarAvisoCli("Resposta inválida ao carregar clientes.");
+                    return;
+                }
+                clientes = dados;
+                mostrarAvisoCli(null);
+                filtrarClientesVenda();
+            } catch (err) {
+                console.error("Erro ao carregar clientes:", err);
+                mostrarAvisoCli("Erro de ligação ao carregar clientes. Confirme que o servidor está ativo.");
+            }
         }
 
         async function onClienteChange() {
             const sel = document.getElementById("clienteSelect");
             const areaFidelidade = document.getElementById("areaFidelidadeVenda");
+            const opt = sel.options[sel.selectedIndex];
             if (sel.value) {
-                clienteSelecionadoId = parseInt(sel.value);
-                clienteSelecionadoNome = sel.options[sel.selectedIndex].textContent;
+                clienteSelecionadoId = parseInt(sel.value, 10);
+                clienteSelecionadoNome = (opt && opt.dataset.nome) ? opt.dataset.nome : sel.options[sel.selectedIndex].textContent;
 
-                const res = await fetch(`${API_URL}/clientes/${clienteSelecionadoId}/pontos`, {
-                    headers: { "Authorization": "Bearer " + token }
-                });
-                if (res.ok) {
-                    const dados = await res.json();
-                    document.getElementById("saldoPontosVenda").innerText = dados.saldo;
-                    document.getElementById("pontosResgatar").max = dados.saldo;
-                    areaFidelidade.classList.remove("d-none");
+                try {
+                    const res = await fetch(`${API_URL}/clientes/${clienteSelecionadoId}/pontos`, {
+                        headers: { "Authorization": "Bearer " + token }
+                    });
+                    if (res.ok) {
+                        const dados = await res.json();
+                        document.getElementById("saldoPontosVenda").innerText = dados.saldo;
+                        document.getElementById("pontosResgatar").max = dados.saldo;
+                        areaFidelidade.classList.remove("d-none");
+                    } else {
+                        areaFidelidade.classList.add("d-none");
+                    }
+                } catch (err) {
+                    areaFidelidade.classList.add("d-none");
                 }
             } else {
                 clienteSelecionadoId = null;
@@ -299,8 +361,41 @@
             renderPagamentos();
         }
 
-        async function carregarMedicamentos() {
+        function renderSelectMedicamentos(lista, valorAtual = "") {
             const sel = document.getElementById("selMed");
+            sel.innerHTML = '<option value="">-- Escolhe um medicamento --</option>';
+            lista.forEach(m => {
+                const estoque = Number(m.estoque ?? 0);
+                const opt = document.createElement("option");
+                opt.value = m.id;
+                opt.textContent = `${m.requer_receita ? "[Receita] " : ""}${m.nome} (Stock: ${estoque}${estoque <= 0 ? " - Esgotado" : ""})`;
+                opt.dataset.nome = m.nome;
+                opt.dataset.preco = m.preco;
+                opt.dataset.estoque = estoque;
+                opt.dataset.requerReceita = m.requer_receita ? "1" : "0";
+                if (estoque <= 0) opt.disabled = true;
+                sel.appendChild(opt);
+            });
+            if (valorAtual && Array.from(sel.options).some(o => o.value === String(valorAtual))) {
+                sel.value = String(valorAtual);
+            }
+        }
+
+        function filtrarMedicamentosVenda() {
+            const termo = (document.getElementById("buscaMedVenda")?.value || "").toLowerCase().trim();
+            const sel = document.getElementById("selMed");
+            const selecionado = sel.value;
+            const filtrados = termo
+                ? medicamentos.filter(m =>
+                    (m.nome || "").toLowerCase().includes(termo) ||
+                    (m.categoria || "").toLowerCase().includes(termo)
+                )
+                : medicamentos;
+            renderSelectMedicamentos(filtrados, selecionado);
+            preencherPreco();
+        }
+
+        async function carregarMedicamentos() {
             const aviso = document.getElementById("avisoMed");
             const btnAdd = document.querySelector('button[onclick="adicionarItem()"]');
             const mostrarAviso = (texto) => {
@@ -315,33 +410,32 @@
                     headers: { "Authorization": "Bearer " + token }
                 });
             } catch (err) {
-                mostrarAviso("⚠️ Não foi possível ligar ao servidor. Confirme que a API está a correr.");
+                mostrarAviso("Não foi possível ligar ao servidor. Confirme que a API está a correr.");
                 if (btnAdd) btnAdd.disabled = true;
                 return;
             }
-            if (res.status === 401) { window.location.href = "login.html"; return; }
+            if (res.status === 401) { sairPorSessaoExpirada(); return; }
+            if (res.status === 403) {
+                mostrarAviso("Acesso restrito a funcionários ou administradores.");
+                if (btnAdd) btnAdd.disabled = true;
+                return;
+            }
             if (!res.ok) {
-                mostrarAviso("⚠️ Não foi possível carregar os medicamentos. Tente novamente.");
+                mostrarAviso("Não foi possível carregar os medicamentos. Tente novamente.");
                 if (btnAdd) btnAdd.disabled = true;
                 return;
             }
-            medicamentos = await res.json();
+            const dados = await res.json();
+            if (!Array.isArray(dados)) {
+                mostrarAviso("Resposta inválida ao carregar os medicamentos.");
+                if (btnAdd) btnAdd.disabled = true;
+                return;
+            }
+            medicamentos = dados;
 
-            sel.innerHTML = '<option value="">-- Escolhe um medicamento --</option>';
-            let comStock = 0;
-            medicamentos.forEach(m => {
-                const opt = document.createElement("option");
-                opt.value = m.id;
-                opt.textContent = `${m.requer_receita ? "🔒 " : ""}${m.nome} (Stock: ${m.estoque})`;
-                opt.dataset.preco = m.preco;
-                opt.dataset.estoque = m.estoque;
-                opt.dataset.requerReceita = m.requer_receita ? "1" : "0";
-                if (m.estoque === 0) opt.disabled = true;
-                else comStock++;
-                sel.appendChild(opt);
-            });
+            filtrarMedicamentosVenda();
 
-            // Avisos conforme o estado
+            const comStock = medicamentos.filter(m => Number(m.estoque ?? 0) > 0).length;
             if (medicamentos.length === 0) {
                 mostrarAviso("Ainda não há medicamentos registados. Adicione medicamentos na página «Medicamentos» antes de vender.");
                 if (btnAdd) btnAdd.disabled = true;
@@ -357,6 +451,14 @@
         function preencherPreco() {
             const sel = document.getElementById("selMed");
             const opt = sel.options[sel.selectedIndex];
+            if (!opt || !opt.value) {
+                document.getElementById("selPreco").value = "";
+                document.getElementById("selQtd").value = 1;
+                document.getElementById("areaReceita").classList.add("d-none");
+                document.getElementById("selReceitaNumero").value = "";
+                document.getElementById("selReceitaMedico").value = "";
+                return;
+            }
             document.getElementById("selPreco").value = opt.dataset.preco || "";
             document.getElementById("selQtd").value = 1;
 
@@ -370,12 +472,12 @@
 
         function adicionarItem() {
             const sel = document.getElementById("selMed");
-            const id = parseInt(sel.value);
-            const qtd = parseInt(document.getElementById("selQtd").value);
+            const id = parseInt(sel.value, 10);
+            const qtd = parseInt(document.getElementById("selQtd").value, 10);
             const preco = parseFloat(document.getElementById("selPreco").value);
             const opt = sel.options[sel.selectedIndex];
-            const nome = opt ? opt.textContent.replace("🔒 ", "").split(" (Stock")[0] : "";
-            const estoque = parseInt(opt?.dataset.estoque || 0);
+            const nome = opt?.dataset.nome || "";
+            const estoque = parseInt(opt?.dataset.estoque || 0, 10);
             const precisaReceita = opt?.dataset.requerReceita === "1";
 
             if (!id || !nome) { mostrarMsgVenda("Escolhe um medicamento.", "warning"); return; }
@@ -480,14 +582,14 @@
 
             const restanteEl = document.getElementById("restantePagar");
             if (excessoNaoDinheiro > 0.01) {
-                restanteEl.innerHTML = `<span class="text-danger">⚠️ Cartão/transferência excede o total em ${excessoNaoDinheiro.toLocaleString("pt-CV")} CVE</span>`;
+                restanteEl.innerHTML = `<span class="text-danger">Cartão/transferência excede o total em ${excessoNaoDinheiro.toLocaleString("pt-CV")} CVE</span>`;
             } else if (falta > 0.01) {
                 restanteEl.innerHTML = `<span class="text-danger">Falta: ${falta.toLocaleString("pt-CV")} CVE</span>`;
             } else if (falta < -0.01) {
                 const troco = trocoCalculado();
                 restanteEl.innerHTML = `<span class="text-success fw-bold">Troco: ${troco.toLocaleString("pt-CV")} CVE</span>`;
             } else if (total > 0) {
-                restanteEl.innerHTML = `<span class="text-success">✓ Totalmente pago</span>`;
+                restanteEl.innerHTML = `<span class="text-success">Totalmente pago</span>`;
             } else {
                 restanteEl.innerHTML = `<span class="text-muted">Falta: 0 CVE</span>`;
             }
@@ -502,7 +604,7 @@
                 return;
             }
 
-            const labels = { cartao24: "💳 Cartão 24", visa: "💳 Visa" };
+            const labels = { cartao24: "Cartão 24", visa: "Visa" };
             pagamentosVenda.push({ metodo, label: labels[metodo], valor });
             document.getElementById("selValorPagamento").value = "";
             renderPagamentos();
@@ -521,7 +623,7 @@
                 tbody.innerHTML = pagamentosVenda.map((p, i) => `
             <tr>
                 <td>${p.label}</td>
-                <td class="fw-bold text-primary">${p.valor.toLocaleString("pt-CV")} CVE</td>
+                <td class="fw-bold" style="color:var(--teal);">${p.valor.toLocaleString("pt-CV")} CVE</td>
                 <td><button class="btn btn-danger btn-sm" onclick="removerPagamento(${i})">✕</button></td>
             </tr>
         `).join("");
@@ -530,7 +632,7 @@
         }
 
         function alterarQtd(index, novaQtd) {
-            novaQtd = parseInt(novaQtd);
+            novaQtd = parseInt(novaQtd, 10);
             if (novaQtd < 1) novaQtd = 1;
             itensVenda[index].quantidade = novaQtd;
             itensVenda[index].subtotal = novaQtd * itensVenda[index].preco_unitario;
@@ -547,6 +649,10 @@
             pagamentosVenda = [];
             renderItens();
             renderPagamentos();
+            document.getElementById("buscaClienteVenda").value = "";
+            document.getElementById("buscaMedVenda").value = "";
+            filtrarClientesVenda();
+            filtrarMedicamentosVenda();
             document.getElementById("clienteSelect").value = "";
             clienteSelecionadoId = null;
             clienteSelecionadoNome = "Cliente Geral";
@@ -596,24 +702,32 @@
             if (res.ok) {
                 const troco = Math.round((data.troco || 0) * 100) / 100;
                 const msgTroco = troco > 0.01 ? ` — Troco: ${troco.toLocaleString("pt-CV")} CVE` : "";
-                mostrarMsgVenda(`✅ Venda #${data.venda_id} registada com sucesso!${msgTroco}`, "success");
+                mostrarMsgVenda(`Venda #${data.venda_id} registada com sucesso!${msgTroco}`, "success");
                 limparVenda();
-                await carregarMedicamentos();
-                await carregarResumo();
-                await carregarHistorico();
+                await Promise.allSettled([
+                    carregarMedicamentos(),
+                    carregarResumo(),
+                    carregarHistorico()
+                ]);
             } else {
                 mostrarMsgVenda(data.detail || "Erro ao registar venda.", "danger");
             }
         }
 
         async function carregarResumo() {
-            const res = await fetch(`${API_URL}/vendas/resumo`, {
-                headers: { "Authorization": "Bearer " + token }
-            });
-            const data = await res.json();
-            document.getElementById("totalGeral").innerText = data.total_geral.toLocaleString("pt-CV") + " CVE";
-            document.getElementById("totalVendas").innerText = data.total_vendas;
-            document.getElementById("vendasHoje").innerText = data.vendas_hoje.toLocaleString("pt-CV") + " CVE";
+            try {
+                const res = await fetch(`${API_URL}/vendas/resumo`, {
+                    headers: { "Authorization": "Bearer " + token }
+                });
+                if (res.status === 401) { sairPorSessaoExpirada(); return; }
+                if (!res.ok) return;
+                const data = await res.json();
+                document.getElementById("totalGeral").innerText = data.total_geral.toLocaleString("pt-CV") + " CVE";
+                document.getElementById("totalVendas").innerText = data.total_vendas;
+                document.getElementById("vendasHoje").innerText = data.vendas_hoje.toLocaleString("pt-CV") + " CVE";
+            } catch (err) {
+                console.error("Erro ao carregar resumo:", err);
+            }
         }
 
         let vendasTodas = [];
@@ -621,12 +735,25 @@
         const ITENS_POR_PAGINA = 10;
 
         async function carregarHistorico() {
-            const res = await fetch(`${API_URL}/vendas`, {
-                headers: { "Authorization": "Bearer " + token }
-            });
-            vendasTodas = await res.json();
-            paginaAtual = 1;
-            renderHistorico(vendasTodas);
+            try {
+                const res = await fetch(`${API_URL}/vendas`, {
+                    headers: { "Authorization": "Bearer " + token }
+                });
+                if (res.status === 401) { sairPorSessaoExpirada(); return; }
+                if (!res.ok) {
+                    document.getElementById("historicoVendas").innerHTML =
+                        "<tr><td colspan='6' class='text-center text-danger py-3'>Erro ao carregar o histórico de vendas.</td></tr>";
+                    return;
+                }
+                const dados = await res.json();
+                vendasTodas = Array.isArray(dados) ? dados : [];
+                paginaAtual = 1;
+                renderHistorico(vendasTodas);
+            } catch (err) {
+                console.error("Erro ao carregar histórico:", err);
+                document.getElementById("historicoVendas").innerHTML =
+                    "<tr><td colspan='6' class='text-center text-danger py-3'>Erro de ligação ao carregar o histórico.</td></tr>";
+            }
         }
 
         function irParaPagina(p) {
@@ -649,7 +776,7 @@
             document.getElementById("historicoVendas").innerHTML = itens.map(v => {
                 const anulada = v.anulada == 1;
                 const btnAnular = (!anulada && ehAdmin)
-                    ? `<button class="btn btn-outline-danger btn-sm ms-1" onclick="anularVenda(${v.id})">✖ Anular</button>`
+                    ? `<button class="btn btn-outline-danger btn-sm ms-1" onclick="anularVenda(${v.id})">Anular</button>`
                     : "";
                 return `
         <tr class="${anulada ? 'table-secondary text-muted' : ''}">
@@ -659,7 +786,7 @@
             <td>${v.criado_em ? v.criado_em.substring(0, 16).replace("T", " ") : "—"}</td>
             <td>${v.criado_por || "—"}</td>
             <td>
-                <button class="btn btn-outline-primary btn-sm" onclick="verDetalhes(${v.id})">🧾 Ver</button>
+                <button class="btn btn-outline-primary btn-sm" onclick="verDetalhes(${v.id})">Ver</button>
                 ${btnAnular}
             </td>
         </tr>`;
@@ -670,7 +797,7 @@
 
         async function anularVenda(id) {
             const motivo = prompt(`Anular a venda #${id}?\n\nO stock dos itens será reposto e a venda deixa de contar nos relatórios.\n\nMotivo (opcional):`);
-            if (motivo === null) return; // cancelou o prompt
+            if (motivo === null) return;
             const res = await fetch(`${API_URL}/vendas/${id}/anular`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
@@ -678,8 +805,12 @@
             });
             const data = await res.json();
             if (res.ok) {
-                mostrarMsgVenda(`✅ Venda #${id} anulada e stock reposto.`, "success");
-                await carregarHistorico();
+                mostrarMsgVenda(`Venda #${id} anulada e stock reposto.`, "success");
+                await Promise.allSettled([
+                    carregarMedicamentos(),
+                    carregarResumo(),
+                    carregarHistorico()
+                ]);
             } else {
                 mostrarMsgVenda(data.detail || "Erro ao anular a venda.", "danger");
             }
@@ -697,7 +828,7 @@
                 const dev = i.qtd_devolvida || 0;
                 const restante = i.quantidade - dev;
                 const btn = (podeDevolver && restante > 0)
-                    ? `<button class="btn btn-outline-warning btn-sm" onclick="devolverItem(${v.id}, ${i.medicamento_id}, '${(i.medicamento_nome || "").replace(/'/g, "")}', ${restante})">↩️ Devolver</button>`
+                    ? `<button class="btn btn-outline-warning btn-sm" onclick="devolverItem(${v.id}, ${i.medicamento_id}, '${(i.medicamento_nome || "").replace(/'/g, "")}', ${restante})">Devolver</button>`
                     : "";
                 return `
         <tr>
@@ -711,9 +842,8 @@
             }).join("");
 
             const labels = {
-                cartao24: "💳 Cartão 24", visa: "💳 Visa",
-                // registos antigos:
-                dinheiro: "💵 Dinheiro", multicaixa: "💳 Multicaixa", transferencia: "🏦 Transferência"
+                cartao24: "Cartão 24", visa: "Visa",
+                dinheiro: "Dinheiro", multicaixa: "Multicaixa", transferencia: "Transferência"
             };
             const pagamentosHtml = (v.pagamentos || []).map(p => `
         <span class="badge bg-light text-dark border me-2 mb-1">${labels[p.metodo] || p.metodo}: ${parseFloat(p.valor).toLocaleString("pt-CV")} CVE</span>
@@ -721,7 +851,7 @@
 
             document.getElementById("modalDetalhesBody").innerHTML = `
         ${v.anulada == 1 ? `<div class="alert alert-danger py-2 small mb-3">
-            <strong>⚠️ Venda anulada</strong> em ${v.anulada_em ? v.anulada_em.substring(0, 16).replace("T", " ") : "—"}
+            <strong>Venda anulada</strong> em ${v.anulada_em ? v.anulada_em.substring(0, 16).replace("T", " ") : "—"}
             por ${v.anulada_por || "—"}${v.motivo_anulacao ? ` — Motivo: ${v.motivo_anulacao}` : ""}. O stock foi reposto.
         </div>` : ""}
         <div class="row mb-3">
@@ -736,7 +866,7 @@
             </thead>
             <tbody>${itensHtml}</tbody>
             <tfoot>
-                <tr class="table-success fw-bold">
+                <tr class="table-light fw-bold">
                     <td colspan="3" class="text-end">TOTAL:</td>
                     <td>${parseFloat(v.total).toLocaleString("pt-CV")} CVE</td>
                     <td></td>
@@ -755,7 +885,7 @@
         </div>` : ""}
         ${(v.devolucoes && v.devolucoes.length) ? `
         <div class="mt-3 border-top pt-2">
-            <strong class="small text-muted">↩️ Devoluções:</strong>
+            <strong class="small text-muted">Devoluções:</strong>
             <ul class="small mb-1">
                 ${v.devolucoes.map(dv => `<li>${dv.quantidade}× ${dv.medicamento_nome} — ${parseFloat(dv.valor).toLocaleString("pt-CV")} CVE${dv.motivo ? ` <em>(${dv.motivo})</em>` : ""} <span class="text-muted">· ${dv.criado_em ? dv.criado_em.substring(0, 16).replace("T", " ") : ""} por ${dv.criado_por || "—"}</span></li>`).join("")}
             </ul>
@@ -764,6 +894,7 @@
     `;
             new bootstrap.Modal(document.getElementById("modalDetalhes")).show();
         }
+
 
         async function devolverItem(vendaId, medId, nome, maxQtd) {
             const qtdStr = prompt(`Devolver "${nome}"\n\nQuantas unidades? (máximo ${maxQtd})`, "1");
@@ -780,14 +911,19 @@
             });
             const data = await res.json();
             if (res.ok) {
-                mostrarMsgVenda(`↩️ Devolvido ${data.quantidade}× ${data.medicamento_nome} (${parseFloat(data.valor).toLocaleString("pt-CV")} CVE). Stock reposto.`, "success");
+                mostrarMsgVenda(`Devolvido ${data.quantidade}× ${data.medicamento_nome} (${parseFloat(data.valor).toLocaleString("pt-CV")} CVE). Stock reposto.`, "success");
                 bootstrap.Modal.getInstance(document.getElementById("modalDetalhes"))?.hide();
                 verDetalhes(vendaId);
-                carregarHistorico();
+                await Promise.allSettled([
+                    carregarMedicamentos(),
+                    carregarResumo(),
+                    carregarHistorico()
+                ]);
             } else {
                 mostrarMsgVenda(data.detail || "Erro ao registar a devolução.", "danger");
             }
         }
+
 
         function imprimirRecibo() {
             const v = vendaAtual;
@@ -865,11 +1001,9 @@
             ${pagamentos}
             ${trocoBloco}
             <div class="linha"></div>
-            <div class="obrigado">Obrigado pela preferencia!<br>Volte sempre.</div>
+                     <div class="obrigado">Obrigado pela preferencia!<br>Volte sempre.</div>
         </div>
-        <script>window.onload = function(){ window.print(); }<\/script>
         </body></html>`;
-
             const win = window.open("", "_blank", "width=380,height=640");
             if (!win) {
                 mostrarMsgVenda("O navegador bloqueou a janela de impressao. Permite pop-ups para este site.", "danger");
