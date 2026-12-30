@@ -3,109 +3,93 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Precisa de ajuda? - Farmácia CV</title>
+<title>Precisa de ajuda? — Farmácia CV</title>
 <style>
 :root{
-    --night: #115e59;
-    --night-deep: #134e4a;
-    --coral: #0d9488;
-    --gold: #14b8a6;
-    --sand: #f0fdfa;
-    --blue: #0d9488;
-    --blue-dark: #0f766e;
-    --teal: #0d9488;
-    --teal-dark: #0f766e;
-    --mint: #14b8a6;
+    --night: #0f172a;
+    --night-deep: #020617;
+    --teal: #0f766e;
+    --teal-dark: #115e59;
+    --teal-soft: #2dd4bf;
+    --paper: #f8fafc;
     --ink: #0f172a;
     --ink-soft: #475569;
-    --line: #d1f0ea;
-    --sans: -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    --line: #e2e8f0;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0;}
 body{
     font-family:var(--sans);
     color:var(--ink);
-    background:linear-gradient(160deg, #f0fdfa 0%, #e6f8f5 50%, #f7fdfc 100%);
-    background-attachment:fixed;
+    background-color:var(--paper);
     min-height:100vh;
+    -webkit-font-smoothing:antialiased;
 }
 a{color:inherit;}
 .container{max-width:880px;margin:0 auto;padding:0 24px;}
 
 .topo{
-    background:linear-gradient(165deg, var(--night) 0%, var(--night-deep) 100%);
+    background:var(--night);
     color:white;
     padding:22px 0 60px;
-    position:relative;
-    overflow:hidden;
-}
-.topo::before{
-    content:"";
-    position:absolute; inset:0; opacity:0.10;
-    background-image:
-        repeating-linear-gradient(0deg, rgba(255,255,255,0.5) 0, rgba(255,255,255,0.5) 1px, transparent 1px, transparent 42px),
-        repeating-linear-gradient(90deg, rgba(255,255,255,0.5) 0, rgba(255,255,255,0.5) 1px, transparent 1px, transparent 42px);
-    pointer-events:none;
+    border-bottom:1px solid #1e293b;
 }
 .topo-nav{
     display:flex; justify-content:space-between; align-items:center;
-    position:relative; z-index:1; margin-bottom:44px;
+    margin-bottom:40px;
     font-size:14px;
 }
-.topo-nav a{text-decoration:none; color:rgba(255,255,255,0.85); border-bottom:1px solid rgba(255,255,255,0.35); padding-bottom:2px; transition:color 0.15s;}
+.topo-nav a{text-decoration:none; color:#cbd5e1; border-bottom:1px solid rgba(255,255,255,0.28); padding-bottom:2px; transition:color 0.15s;}
 .topo-nav a:hover{color:white; border-color:white;}
 .marca{display:flex; align-items:center; gap:9px; font-weight:700;}
 .marca .selo{
-    width:30px;height:30px;border-radius:8px; background:rgba(255,255,255,0.15);
-    display:flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,0.3);
+    width:28px;height:28px;border-radius:6px; background:var(--teal);
+    display:flex; align-items:center; justify-content:center;
 }
-.marca .selo svg{width:16px;height:16px;}
+.marca .selo svg{width:15px;height:15px;}
 
-.topo-conteudo{position:relative; z-index:1;}
-.topo-eyebrow{font-size:13px; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold); font-weight:700; margin-bottom:14px;}
-.topo h1{font-size:clamp(1.8rem,4vw,2.4rem); font-weight:700; letter-spacing:-0.01em; margin-bottom:12px;}
-.topo p{color:rgba(255,255,255,0.80); font-size:15.5px; max-width:520px; line-height:1.6;}
+.topo-eyebrow{font-size:12.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--teal-soft); font-weight:600; margin-bottom:12px;}
+.topo h1{font-size:clamp(1.8rem,4vw,2.35rem); font-weight:700; letter-spacing:-0.015em; margin-bottom:10px;}
+.topo p{color:#cbd5e1; font-size:15.5px; max-width:520px; line-height:1.6;}
 
 .caixa-busca{
-    position:relative; z-index:1;
-    margin-top:28px;
+    margin-top:26px;
     max-width:460px;
 }
 .caixa-busca input{
-    width:100%; padding:14px 16px;
-    border-radius:10px; border:none;
+    width:100%; padding:13px 16px;
+    border-radius:8px; border:1px solid #334155;
     font-size:15px; font-family:var(--sans);
-    box-shadow:0 4px 16px rgba(0,0,0,0.15);
 }
-.caixa-busca input:focus{outline:2px solid var(--teal);}
+.caixa-busca input:focus{outline:2px solid var(--teal-soft);}
 
 /* ── CARTOES DE TOPICO ───────────────────────────────────────────────── */
 .secao{padding:50px 0;}
-.grid-topicos{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:-70px; position:relative; z-index:2;}
+.grid-topicos{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:-36px; position:relative; z-index:2;}
 @media (max-width: 760px){.grid-topicos{grid-template-columns:1fr;}}
 .card-topico{
-    background:white; border:1px solid var(--line); border-radius:14px; padding:22px;
-    box-shadow:0 10px 26px -14px rgba(13,148,136,0.15);
+    background:white; border:1px solid var(--line); border-radius:10px; padding:20px;
+    box-shadow:0 2px 8px rgba(15,23,42,0.05);
     text-decoration:none; color:var(--ink); display:block;
-    transition:transform 0.15s, box-shadow 0.15s;
+    transition:border-color 0.15s;
 }
-.card-topico:hover{transform:translateY(-2px); box-shadow:0 14px 30px -14px rgba(13,148,136,0.22);}
-.card-topico .icone{font-size:24px; margin-bottom:10px;}
-.card-topico h3{font-size:15.5px; font-weight:700; margin-bottom:6px;}
+.card-topico:hover{border-color:#94a3b8;}
+.card-topico .icone{font-size:22px; margin-bottom:10px;}
+.card-topico h3{font-size:15.5px; font-weight:600; margin-bottom:6px;}
 .card-topico p{font-size:13.5px; color:var(--ink-soft); line-height:1.5;}
 
 /* ── FAQ AGRUPADO ────────────────────────────────────────────────────── */
 .grupo-faq{margin-bottom:38px;}
 .grupo-faq h2{
-    font-size:12.5px; letter-spacing:0.08em; text-transform:uppercase;
-    color:var(--teal); font-weight:700; margin-bottom:16px;
+    font-size:12px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--teal); font-weight:700; margin-bottom:14px;
     display:flex; align-items:center; gap:8px;
 }
 .item-faq{border-bottom:1px solid var(--line);}
 .pergunta-faq{
     width:100%; text-align:left; background:none; border:none; cursor:pointer;
     padding:18px 0; display:flex; justify-content:space-between; align-items:center;
-    font-size:15px; font-weight:700; color:var(--ink); font-family:var(--sans);
+    font-size:15px; font-weight:600; color:var(--ink); font-family:var(--sans);
 }
 .pergunta-faq .sinal{font-size:19px; color:var(--teal); transition:transform 0.2s; flex-shrink:0; margin-left:16px;}
 .item-faq.aberto .sinal{transform:rotate(45deg);}
@@ -120,31 +104,29 @@ a{color:inherit;}
 
 /* ── CONTACTO ────────────────────────────────────────────────────────── */
 .caixa-contacto{
-    background:white; border:1px solid var(--line); border-radius:16px;
-    padding:32px; text-align:center; margin-top:20px;
-    box-shadow:0 6px 20px -8px rgba(13,148,136,0.10);
+    background:white; border:1px solid var(--line); border-radius:10px;
+    padding:28px; text-align:center; margin-top:20px;
 }
 .caixa-contacto h3{font-size:18px; font-weight:700; margin-bottom:8px;}
-.caixa-contacto p{color:var(--ink-soft); font-size:14.5px; margin-bottom:20px;}
-.contacto-linhas{display:flex; justify-content:center; gap:30px; flex-wrap:wrap; font-size:14.5px;}
+.caixa-contacto p{color:var(--ink-soft); font-size:14.5px; margin-bottom:18px;}
+.contacto-linhas{display:flex; justify-content:center; gap:28px; flex-wrap:wrap; font-size:14.5px;}
 .contacto-linhas div{display:flex; align-items:center; gap:8px;}
 
 /* ── MAPA / LOCALIZACAO ──────────────────────────────────────────────── */
 .caixa-mapa{
-    background:white; border:1px solid var(--line); border-radius:16px;
+    background:white; border:1px solid var(--line); border-radius:10px;
     padding:24px; margin-top:20px;
-    box-shadow:0 6px 20px -8px rgba(13,148,136,0.10);
 }
 .caixa-mapa h3{font-size:18px; font-weight:700; margin-bottom:6px; display:flex; align-items:center; gap:8px;}
 .caixa-mapa .morada{color:var(--ink-soft); font-size:14.5px; margin-bottom:16px;}
-#mapa{height:320px; width:100%; border-radius:12px; border:1px solid var(--line); z-index:0;}
+#mapa{height:320px; width:100%; border-radius:8px; border:1px solid var(--line); z-index:0;}
 .mapa-link{
     display:inline-block; margin-top:14px; font-size:14px; color:var(--teal);
-    font-weight:700; text-decoration:none; border-bottom:1px solid var(--teal); padding-bottom:2px;
+    font-weight:600; text-decoration:none; border-bottom:1px solid var(--teal); padding-bottom:2px;
 }
 .mapa-link:hover{color:var(--teal-dark);}
 
-footer{background:var(--night-deep); color:rgba(255,255,255,0.65); text-align:center; padding:26px; font-size:13px; margin-top:40px;}
+footer{background:var(--night-deep); color:#94a3b8; text-align:center; padding:26px; font-size:13px; margin-top:40px;}
 </style>
 
 <!-- Leaflet (mapas OpenStreetMap, sem chave de API) -->
@@ -170,7 +152,7 @@ footer{background:var(--night-deep); color:rgba(255,255,255,0.65); text-align:ce
             <h1>Como podemos ajudar?</h1>
             <p>Respostas às dúvidas mais comuns sobre o acesso à sua conta. Se não encontrar o que procura, contacte a nossa equipa em baixo.</p>
             <div class="caixa-busca">
-                <input type="text" id="busca" placeholder="🔍 Pesquisar por palavra-chave..." oninput="filtrarFaq()">
+                <input type="text" id="busca" placeholder="Pesquisar por palavra-chave..." oninput="filtrarFaq()">
             </div>
         </div>
     </div>
@@ -199,7 +181,7 @@ footer{background:var(--night-deep); color:rgba(255,255,255,0.65); text-align:ce
 <div class="container secao">
 
     <div class="grupo-faq" id="acesso">
-        <h2>🔑 Acesso e Password</h2>
+        <h2>Acesso e Password</h2>
 
         <div class="item-faq">
             <button class="pergunta-faq" onclick="alternarFaq(this)">
@@ -227,7 +209,7 @@ footer{background:var(--night-deep); color:rgba(255,255,255,0.65); text-align:ce
     </div>
 
     <div class="grupo-faq" id="conta">
-        <h2>👤 A Minha Conta</h2>
+        <h2>A Minha Conta</h2>
 
         <div class="item-faq">
             <button class="pergunta-faq" onclick="alternarFaq(this)">
@@ -275,7 +257,7 @@ footer{background:var(--night-deep); color:rgba(255,255,255,0.65); text-align:ce
     </div>
 
     <div class="caixa-mapa">
-        <h3>📍 Onde estamos</h3>
+        <h3>Onde estamos</h3>
         <p class="morada" id="moradaFarmacia"></p>
         <div id="mapa"></div>
         <a class="mapa-link" id="linkDirecoes" href="#" target="_blank" rel="noopener">Abrir direções ↗</a>

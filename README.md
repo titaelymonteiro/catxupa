@@ -1,13 +1,9 @@
-# 💊 Farmácia CV — Sistema de Gestão de Farmácia
+# Farmácia CV — Sistema de Gestão de Farmácia
 
-Sistema completo de gestão para uma farmácia, com **API REST em FastAPI**, base de
-dados **SQLite** e um **frontend em HTML + Bootstrap + JavaScript**. Cobre todo o
-ciclo do negócio: stock e lotes, vendas com fidelidade e devoluções, encomendas
-online, clientes e fornecedores, relatórios, alertas automáticos, mapas,
-exportação de dados e cópias de segurança.
+Sistema completo de gestão para uma farmácia, com **API REST em FastAPI**, base de dados **PostgreSQL** e um **frontend em HTML + Bootstrap + JavaScript**. Cobre todo o ciclo do negócio: stock e lotes, vendas com fidelidade e devoluções, encomendas online, clientes e fornecedores, relatórios, alertas automáticos, mapas, exportação de dados e cópias de segurança.
 
 > Projeto desenvolvido como Trabalho de Conclusão de Curso (TCC).
-> **174 testes automáticos** (`pytest`), todos a passar.
+> Os endpoints da API estão separados em `backend/routers/`, os schemas em `backend/schemas/`, os modelos PostgreSQL em `backend/models/` e as permissões comuns em `backend/dependencies.py`.
 
 ---
 
@@ -17,6 +13,7 @@ exportação de dados e cópias de segurança.
 - [Tecnologias](#tecnologias)
 - [Estrutura do projeto](#estrutura-do-projeto)
 - [Instalação e execução](#instalação-e-execução)
+- [Migrar dados antigos do SQLite para PostgreSQL](#migrar-dados-antigos-do-sqlite-para-postgresql)
 - [Perfis de utilizador](#perfis-de-utilizador)
 - [Testes](#testes)
 - [Notas de configuração](#notas-de-configuração)
@@ -28,11 +25,11 @@ exportação de dados e cópias de segurança.
 **Stock e produtos**
 - Gestão de medicamentos (CRUD, preço, stock, validade, categoria)
 - Lotes com validade e preço de custo (entradas de mercadoria)
-- Alertas automáticos de **stock baixo**, **validade próxima** e **expirados**,
-  com notificações no sino da aplicação
+- Alertas automáticos de **stock baixo**, **validade próxima** e **expirados**, com notificações no sino da aplicação
 
 **Vendas (POS)**
 - Registo de vendas com múltiplos itens e pagamentos (Cartão 24 / Visa)
+- Pesquisa rápida de clientes e medicamentos existentes no momento da venda
 - Programa de **fidelidade** (ganho e resgate de pontos)
 - **Anulação** de vendas com reposição de stock
 - **Devoluções/trocas** parciais por item, com reposição de stock
@@ -52,12 +49,12 @@ exportação de dados e cópias de segurança.
 - Relatórios (vendas por período, top produtos, margem, pagamentos, receitas)
 - Log de auditoria de todas as operações sensíveis
 - **Exportação** de listas para CSV (Excel)
-- **Backup e restauro** da base de dados (só administrador)
+- **Backup e restauro** lógico da base de dados em formato JSON (só administrador)
 
 **Segurança**
-- Autenticação por **JWT**, com três perfis (admin, funcionário, cliente)
+- Autenticação por **JWT**, com três perfis (`admin`, `funcionario`, `cliente`)
 - Limitação de tentativas de login (*rate limiting*)
-- Segredos em ficheiro `.env` (fora do controlo de versões)
+- Credenciais da base de dados, segredo JWT e conta administradora inicial configurados exclusivamente em `.env` (fora do controlo de versões)
 
 ---
 
@@ -65,8 +62,8 @@ exportação de dados e cópias de segurança.
 
 | Camada | Tecnologias |
 |---|---|
-| Backend | Python, FastAPI, Uvicorn, PyJWT, Pydantic |
-| Base de dados | SQLite |
+| Backend | Python, FastAPI, Uvicorn, PyJWT, Pydantic, psycopg 3 |
+| Base de dados | PostgreSQL |
 | Frontend | HTML, Bootstrap, JavaScript (*vanilla*), Leaflet + OpenStreetMap (mapas) |
 | Testes | pytest, httpx |
 
@@ -74,48 +71,38 @@ exportação de dados e cópias de segurança.
 
 ## Estrutura do projeto
 
-```
-farmacia_api/
+```text
+catxupa/
 ├── backend/
-│   ├── main.py                  ← Aplicação FastAPI (todas as rotas da API)
-│   ├── .env                     ← Segredos locais (NÃO versionado)
-│   ├── .env.example             ← Modelo do .env
-│   ├── auth/
-│   │   ├── auth.py              ← Criação/verificação de JWT
-│   │   └── rate_limit.py        ← Limitação de tentativas de login
-│   └── models/
-│       ├── db.py                ← Ligação SQLite, criação de tabelas e migrações
-│       ├── medicamento_model.py
-│       ├── lote_model.py
-│       ├── venda_model.py       ← Vendas, devoluções e resumos
-│       ├── pontos_model.py      ← Fidelidade
-│       ├── cliente_model.py
-│       ├── fornecedor_model.py
-│       ├── pedido_model.py      ← Encomendas online
-│       ├── notificacao_model.py
-│       ├── alerta_model.py      ← Alertas de stock/validade
-│       ├── relatorio_model.py
-│       ├── usuario_model.py
-│       └── log_model.py
-├── frontend/
-│   ├── login.html · registar.html · index.html
-│   ├── dashboard.html
-│   ├── medicamentos.html · lotes.html
-│   ├── vendas.html · pedidos.html
-│   ├── clientes.html · fornecedores.html
-│   ├── relatorios.html · historico.html · usuarios.html
-│   ├── portal.html · ajuda.html · 404.html
-│   ├── css/  ·  img/
-│   └── js/
-│       ├── config.js            ← URL da API (mudar aqui para produção)
-│       ├── app.js               ← Base partilhada (menu, sino, exportação)
-│       ├── mapa.js              ← Mapas (Leaflet/OpenStreetMap)
-│       ├── talao.js             ← Talão dos pedidos
-│       └── (login, medicamentos, vendas, pedidos, clientes, ...).js
-├── tests/                       ← 174 testes de pytest (test_*.py)
-│                                  + scripts de relatório manuais (testar_*.py)
+│   ├── main.py                        # Criação da aplicação e registo dos routers
+│   ├── dependencies.py                # Autorização partilhada (admin/staff)
+│   ├── migrar_sqlite_para_postgres.py # Utilitário de migração SQLite -> PostgreSQL
+│   ├── .env.example                   # Modelo seguro para configurar BD, JWT e admin
+│   ├── auth/                          # JWT e limitação de tentativas de login
+│   ├── routers/                       # Endpoints separados por domínio
+│   │   ├── auth.py
+│   │   ├── portal.py
+│   │   ├── pedidos.py
+│   │   ├── medicamentos.py
+│   │   ├── lotes.py
+│   │   ├── vendas.py
+│   │   ├── clientes.py
+│   │   ├── fornecedores.py
+│   │   ├── usuarios.py
+│   │   ├── notificacoes.py
+│   │   ├── alertas.py
+│   │   ├── dashboard.py
+│   │   ├── relatorios.py
+│   │   ├── exportacao.py
+│   │   ├── backup.py
+│   │   └── logs.py
+│   ├── schemas/                       # Modelos Pydantic de entrada
+│   └── models/                        # Acesso ao PostgreSQL e lógica de negócio
+├── frontend/                          # HTML, CSS, JavaScript e páginas da aplicação
+├── tests/                             # Testes automatizados (pytest)
+├── requirements.txt
 ├── requirements-dev.txt
-├── pytest.ini
+├── iniciar.bat / iniciar.sh
 └── README.md
 ```
 
@@ -123,15 +110,14 @@ farmacia_api/
 
 ## Instalação e execução
 
-**Pré-requisitos:** Python 3.11+ instalado.
+**Pré-requisitos:** Python 3.11+ e PostgreSQL instalados e em execução.
 
-**1. Obter o código e entrar na pasta**
-```bash
-git clone <url-do-repositorio>
-cd farmacia_api
+**1. Criar a base de dados no PostgreSQL**
+```sql
+CREATE DATABASE farmacia_cv;
 ```
 
-**2. (Opcional, recomendado) Criar um ambiente virtual**
+**2. Criar e ativar um ambiente virtual**
 ```bash
 python -m venv venv
 # Windows:
@@ -145,25 +131,41 @@ source venv/bin/activate
 pip install -r requirements-dev.txt
 ```
 
-**4. Definir a chave secreta**
+**4. Configurar as variáveis de ambiente (`.env`)**
 
-Copia `backend/.env.example` para `backend/.env` e define uma chave aleatória:
-```
+Copia `backend/.env.example` para `backend/.env` (ou `.env` na raiz do projeto) e define as tuas credenciais reais:
+```env
+DATABASE_URL="postgresql://postgres:sua_password@localhost:5432/farmacia_cv"
+TEST_DATABASE_URL="postgresql://postgres:sua_password@localhost:5432/farmacia_cv_test"
+
 SECRET_KEY="uma-chave-secreta-bem-aleatoria"
+JWT_ALGORITHM="HS256"
+ACCESS_TOKEN_EXPIRE_HOURS="8"
+
+ADMIN_NOME="Administrador"
+ADMIN_EMAIL="admin@farmacia.cv"
+ADMIN_PASSWORD="definir-password-segura"
 ```
 
-**5. Arrancar a API** (a partir da pasta que contém `backend/`)
+**5. Arrancar a API** (a partir da raiz do projeto)
 ```bash
 python -m uvicorn backend.main:app --reload
 ```
-A API fica em `http://127.0.0.1:8000`. A documentação interativa (Swagger) está em
-`http://127.0.0.1:8000/docs`. A base de dados e o utilizador administrador são
-criados automaticamente no primeiro arranque.
+A API fica em `http://127.0.0.1:8000` e a documentação interativa (Swagger) em `http://127.0.0.1:8000/docs`. As tabelas no PostgreSQL e o utilizador administrador inicial (configurado no `.env`) são criados automaticamente no primeiro arranque.
 
 **6. Abrir o frontend**
 
-Abre `frontend/login.html` no navegador (ou serve a pasta `frontend/` com um
-servidor de ficheiros estáticos). O endereço da API está em `frontend/js/config.js`.
+Abre `frontend/login.html` no navegador (ou serve a pasta `frontend/` com um servidor estático). O endereço da API está em `frontend/js/config.js`.
+
+---
+
+## Migrar dados antigos do SQLite para PostgreSQL
+
+Se já tinhas registos guardados anteriormente em `backend/models/farmacia.db` (SQLite), depois de configurares o `DATABASE_URL` no `.env` podes transferir todos os dados e sequências com:
+
+```bash
+python -m backend.migrar_sqlite_para_postgres
+```
 
 ---
 
@@ -171,44 +173,28 @@ servidor de ficheiros estáticos). O endereço da API está em `frontend/js/conf
 
 | Perfil | Acesso |
 |---|---|
-| **Administrador** | Tudo, incluindo utilizadores, backup/restauro e exportação de vendas |
+| **Administrador** | Tudo, incluindo utilizadores, backup/restauro JSON e exportação de vendas |
 | **Funcionário** | Operação diária: stock, vendas, devoluções, pedidos, clientes, fornecedores |
 | **Cliente** | Portal de encomendas online e as suas próprias encomendas |
 
-**Administrador criado por omissão:**
-- Email: `admin@farmacia.cv`
-- Palavra-passe: `admin123`
-
-> Altera a palavra-passe do administrador após o primeiro acesso.
+As credenciais do administrador inicial são definidas em `ADMIN_EMAIL` e `ADMIN_PASSWORD` no `.env`.
 
 ---
 
 ## Testes
 
-O projeto tem **174 testes automáticos** com `pytest`. Cada teste corre numa base
-de dados temporária isolada, cobrindo autenticação, permissões, regras de negócio
-e casos-limite (ex.: integridade de stock em devoluções e anulações).
+Os testes automáticos (`pytest`) correm num *schema* PostgreSQL temporário e isolado (`farmacia_test_suite`), criado e removido a cada teste para nunca afetar os dados reais.
 
 ```bash
 python -m pytest -q
-```
-
-Existem também *scripts* de relatório manuais (`tests/testar_*.py`) que percorrem
-um fluxo completo passo a passo com um relatório legível — úteis para demonstração.
-O `pytest` **não** os corre (têm o prefixo `testar_`, não `test_`):
-```bash
-python tests/testar_vendas.py
 ```
 
 ---
 
 ## Notas de configuração
 
-- **`SECRET_KEY`** — obrigatória, definida em `backend/.env`. Sem ela a aplicação
-  não arranca. Nunca a versionar.
-- **Endereço da API** — está centralizado em `frontend/js/config.js` (`API_URL`).
-  Para produção, muda apenas essa linha.
-- **Base de dados** — `backend/models/farmacia.db` é criada automaticamente e não
-  deve ser versionada. As colunas novas são migradas automaticamente no arranque.
-- **Mapas** — usam Leaflet + OpenStreetMap (sem chave de API). As páginas precisam
-  de ligação à internet para carregar os mapas.
+- **`DATABASE_URL`** — obrigatória, definida no `.env`. Liga a aplicação ao servidor PostgreSQL.
+- **`SECRET_KEY`** — obrigatória, definida no `.env`. Sem ela a aplicação não arranca. Nunca versionar o `.env`.
+- **`ADMIN_EMAIL` / `ADMIN_PASSWORD`** — definidos no `.env` para semear o administrador inicial caso ainda não exista na base de dados.
+- **Endereço da API** — centralizado em `frontend/js/config.js` (`API_URL`).
+- **Mapas** — usam Leaflet + OpenStreetMap (sem chave de API).

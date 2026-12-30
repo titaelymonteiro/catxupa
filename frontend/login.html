@@ -4,17 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Entrar - Farmácia CV</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <title>Entrar — Farmácia CV</title>
     <link rel="stylesheet" href="css/login.css">
     <script src="js/config.js"></script>
 </head>
 
 <body>
-
-    <canvas id="cne-bg-canvas"></canvas>
 
     <div class="topo-links">
         <a href="index.html">← Página Inicial</a>
@@ -32,7 +27,7 @@
                 </span>
                 Farmácia CV
             </div>
-            <div class="strip-meta">ACESSO CLÍNICO</div>
+            <div class="strip-meta">Acesso</div>
         </div>
 
         <div class="card-body">
@@ -79,7 +74,7 @@
                         onclick="alert('Contacte um administrador da farmácia para repor a sua palavra-passe.'); return false;">Esqueceu-se?</a>
                 </div>
 
-                <button type="submit" class="btn-coral-soft btn-entrar" id="btnLogin">Entrar</button>
+                <button type="submit" class="btn-primary btn-entrar" id="btnLogin">Entrar</button>
             </form>
 
             <p class="signup-note">Ainda não tem conta? <a href="registar.html">Registe-se aqui</a></p>
@@ -91,113 +86,6 @@
     <div class="foot-note">© 2026 Farmácia CV — Praia, Cabo Verde</div>
 
     <script src="js/login.js"></script>
-
-    <!--
-<!- Fundo animado: cápsulas e cruzes hospitalares em Azul Marinho e Azul Céu -->
-    <script>
-        (function () {
-            const canvas = document.getElementById("cne-bg-canvas");
-            if (!canvas) return;
-            const ctx = canvas.getContext("2d");
-            let w, h, itens;
-
-            const AZUL_MARINHO = "15, 76, 129";
-            const AZUL_CEU = "56, 189, 248";
-            const N_ITENS = 26;
-
-            function redimensionar() {
-                w = canvas.width = window.innerWidth;
-                h = canvas.height = window.innerHeight;
-            }
-
-            function criarItens() {
-                itens = Array.from({ length: N_ITENS }, () => criarItem(true));
-            }
-
-            function criarItem(posicaoInicialAleatoria) {
-                const tipo = Math.random() < 0.55 ? "capsula" : "cruz";
-                const cor = Math.random() < 0.70 ? AZUL_MARINHO : AZUL_CEU;
-                return {
-                    tipo,
-                    x: Math.random() * w,
-                    y: posicaoInicialAleatoria ? Math.random() * h : h + 40,
-                    tam: tipo === "capsula" ? (18 + Math.random() * 14) : (10 + Math.random() * 8),
-                    vy: 0.10 + Math.random() * 0.16,
-                    deriva: Math.random() * Math.PI * 2,
-                    velDeriva: 0.004 + Math.random() * 0.006,
-                    rot: Math.random() * Math.PI,
-                    velRot: (Math.random() - 0.5) * 0.003,
-                    opacidade: 0.08 + Math.random() * 0.12,
-                    cor
-                };
-            }
-
-            function desenharCapsula(it) {
-                const metade = it.tam / 2;
-                ctx.save();
-                ctx.translate(it.x, it.y);
-                ctx.rotate(it.rot);
-                ctx.beginPath();
-                ctx.roundRect(-metade * 1.9, -metade * 0.85, metade * 1.9, metade * 1.7, metade * 0.85);
-                ctx.fillStyle = `rgba(${it.cor},${it.opacidade})`;
-                ctx.fill();
-                ctx.beginPath();
-                ctx.roundRect(0, -metade * 0.85, metade * 1.9, metade * 1.7, metade * 0.85);
-                ctx.fillStyle = `rgba(${it.cor},${it.opacidade * 0.50})`;
-                ctx.fill();
-                ctx.restore();
-            }
-
-            function desenharCruz(it) {
-                const b = it.tam * 0.32;
-                ctx.save();
-                ctx.translate(it.x, it.y);
-                ctx.rotate(it.rot);
-                ctx.fillStyle = `rgba(${it.cor},${it.opacidade})`;
-                ctx.fillRect(-it.tam / 2, -b / 2, it.tam, b);
-                ctx.fillRect(-b / 2, -it.tam / 2, b, it.tam);
-                ctx.restore();
-            }
-
-            function passo() {
-                ctx.clearRect(0, 0, w, h);
-
-                for (const it of itens) {
-                    it.y -= it.vy;
-                    it.deriva += it.velDeriva;
-                    it.x += Math.sin(it.deriva) * 0.25;
-                    it.rot += it.velRot;
-
-                    if (it.tipo === "capsula") desenharCapsula(it);
-                    else desenharCruz(it);
-
-                    if (it.y < -40) Object.assign(it, criarItem(false));
-                }
-
-                requestAnimationFrame(passo);
-            }
-
-            redimensionar();
-            criarItens();
-            passo();
-
-            window.addEventListener("resize", redimensionar);
-        })();
-    </script>
-
-</body>
-
-</html>div>
-</div>
-
-<script src="js/login.js"></script>
-
-</body>
-
-</html>iv>
-</div>
-
-<script src="js/login.js"></script>
 
 </body>
 

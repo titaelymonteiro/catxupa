@@ -90,15 +90,15 @@ function verMoradaNoMapa(endereco, titulo = "Localização", lat = null, lng = n
     if (!ov) {
         ov = document.createElement("div");
         ov.id = "overlayMapaMorada";
-        ov.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:3000;display:flex;align-items:center;justify-content:center;padding:16px;";
+        ov.style.cssText = "position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:3000;display:flex;align-items:center;justify-content:center;padding:16px;";
         ov.innerHTML =
-            '<div style="background:#fff;border-radius:14px;max-width:640px;width:100%;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3);">' +
-                '<div style="display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid #e5e7eb;">' +
+            '<div style="background:#fff;border-radius:10px;max-width:640px;width:100%;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.25);border:1px solid #e2e8f0;">' +
+                '<div style="display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid #e2e8f0;">' +
                     '<strong id="mapaMoradaTitulo" style="font-size:15px;"></strong>' +
-                    '<button id="mapaMoradaFechar" style="border:none;background:none;font-size:24px;line-height:1;cursor:pointer;color:#666;">&times;</button>' +
+                    '<button id="mapaMoradaFechar" style="border:none;background:none;font-size:24px;line-height:1;cursor:pointer;color:#64748b;">&times;</button>' +
                 '</div>' +
-                '<div id="mapaMoradaInfo" style="padding:12px 18px 0;font-size:13.5px;color:#555;"></div>' +
-                '<div id="mapaMoradaMapa" style="height:340px;margin:12px 18px 18px;border-radius:10px;"></div>' +
+                '<div id="mapaMoradaInfo" style="padding:12px 18px 0;font-size:13.5px;color:#475569;"></div>' +
+                '<div id="mapaMoradaMapa" style="height:340px;margin:12px 18px 18px;border-radius:8px;"></div>' +
             '</div>';
         document.body.appendChild(ov);
         const fechar = () => { ov.style.display = "none"; };
@@ -123,7 +123,7 @@ function verMoradaNoMapa(endereco, titulo = "Localização", lat = null, lng = n
         _mapaMoradaObj.setView([+lat, +lng], 16);
         L.marker([+lat, +lng]).addTo(_mapaMoradaObj)
             .bindPopup("<strong>" + titulo + "</strong>" + (endereco ? "<br>" + endereco : "")).openPopup();
-        info.innerHTML += ' <span style="color:#0e6b4f;">(ponto exato guardado)</span>';
+        info.innerHTML += ' <span style="color:#0f766e;">(ponto exato guardado)</span>';
         return;
     }
 

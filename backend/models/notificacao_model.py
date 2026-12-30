@@ -10,11 +10,12 @@ def criar_notificacao(tipo: str, mensagem: str, link: str = None):
     conn = get_connection()
     try:
         cur = conn.execute(
-            "INSERT INTO notificacoes (tipo, mensagem, link) VALUES (?, ?, ?)",
-            (tipo, mensagem, link)
+            "INSERT INTO notificacoes (tipo, mensagem, link) VALUES (%s, %s, %s) RETURNING id",
+            (tipo, mensagem, link),
         )
+        novo_id = cur.fetchone()["id"]
         conn.commit()
-        return cur.lastrowid
+        return novo_id
     finally:
         conn.close()
 
@@ -27,8 +28,8 @@ def listar_notificacoes(limite: int = 20):
             """SELECT id, tipo, mensagem, link, lida, criado_em
                FROM notificacoes
                ORDER BY id DESC
-               LIMIT ?""",
-            (limite,)
+               LIMIT %s""",
+            (limite,),
         ).fetchall()
         return [dict(r) for r in rows]
     finally:
@@ -51,7 +52,7 @@ def marcar_como_lida(notificacao_id: int):
     conn = get_connection()
     try:
         conn.execute(
-            "UPDATE notificacoes SET lida = 1 WHERE id = ?", (notificacao_id,)
+            "UPDATE notificacoes SET lida = 1 WHERE id = %s", (notificacao_id,)
         )
         conn.commit()
     finally:
@@ -76,15 +77,16 @@ def criar_se_ausente(tipo: str, mensagem: str, link: str = None, chave: str = No
     try:
         if chave:
             existe = conn.execute(
-                "SELECT 1 FROM notificacoes WHERE chave = ? AND lida = 0 LIMIT 1", (chave,)
+                "SELECT 1 FROM notificacoes WHERE chave = %s AND lida = 0 LIMIT 1", (chave,)
             ).fetchone()
             if existe:
                 return None
         cur = conn.execute(
-            "INSERT INTO notificacoes (tipo, mensagem, link, chave) VALUES (?, ?, ?, ?)",
-            (tipo, mensagem, link, chave)
+            "INSERT INTO notificacoes (tipo, mensagem, link, chave) VALUES (%s, %s, %s, %s) RETURNING id",
+            (tipo, mensagem, link, chave),
         )
+        novo_id = cur.fetchone()["id"]
         conn.commit()
-        return cur.lastrowid
+        return novo_id
     finally:
         conn.close()
