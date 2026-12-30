@@ -42,6 +42,9 @@ def apagar_med(id: int, user=Depends(apenas_staff)):
     med = obter_medicamento_por_id(id)
     if not med:
         raise HTTPException(status_code=404, detail="Medicamento não encontrado")
-    deletar_medicamento(id)
+    try:
+        deletar_medicamento(id)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
     registar_log(user["email"], "apagar", "medicamento", id, f"Apagou medicamento '{med['nome']}'")
     return {"mensagem": "Medicamento removido com sucesso"}

@@ -169,9 +169,11 @@ def init_db():
                 motivo_anulacao   TEXT,
                 pontos_ganhos     INTEGER NOT NULL DEFAULT 0,
                 pontos_resgatados INTEGER NOT NULL DEFAULT 0,
-                desconto_pontos   DOUBLE PRECISION NOT NULL DEFAULT 0,
-                criado_em         TIMESTAMP DEFAULT (CURRENT_TIMESTAMP AT TIME ZONE 'UTC'),
-                criado_por        TEXT
+                desconto_pontos          DOUBLE PRECISION NOT NULL DEFAULT 0,
+                receita_ficheiro_nome    TEXT,
+                receita_ficheiro_caminho TEXT,
+                criado_em                TIMESTAMP DEFAULT (CURRENT_TIMESTAMP AT TIME ZONE 'UTC'),
+                criado_por               TEXT
             )
         """)
 
@@ -195,6 +197,36 @@ def init_db():
                 venda_id INTEGER NOT NULL REFERENCES vendas(id),
                 metodo   TEXT NOT NULL,
                 valor    DOUBLE PRECISION NOT NULL
+            )
+        """)
+
+        cursor.execute("""
+        CREATE TABLE IF NOT EXISTS receitas_medicas(
+                id SERIAL PRIMARY KEY,
+                numero TEXT NOT NULL,
+                paciente_nome TEXT NOT NULL,
+                 medico_nome TEXT NOT NULL,
+                data_emissao DATE NOT NULL,
+                data_validade DATE,
+                ficheiro_nome TEXT NOT NULL,
+                ficheiro_caminho TEXT NOT NULL,
+                estado TEXT NOT NULL DEFAULT 'pendente'
+                 CHECK (estado IN ('pendente', 'aprovada', 'rejeitada')),
+                carregado_por TEXT NOT NULL,
+                validado_por TEXT,
+                motivo_rejeicao TEXT,
+                criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                validado_em TIMESTAMP)
+
+        
+          """)
+
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS receita_itens (
+                id             SERIAL PRIMARY KEY,
+                receita_id     INTEGER NOT NULL REFERENCES receitas_medicas(id),
+                medicamento_id INTEGER NOT NULL REFERENCES medicamentos(id),
+                quantidade     INTEGER NOT NULL CHECK (quantidade > 0)
             )
         """)
 
@@ -323,11 +355,14 @@ def init_db():
             ("vendas", "pontos_ganhos", "INTEGER NOT NULL DEFAULT 0"),
             ("vendas", "pontos_resgatados", "INTEGER NOT NULL DEFAULT 0"),
             ("vendas", "desconto_pontos", "DOUBLE PRECISION NOT NULL DEFAULT 0"),
+            ("vendas", "receita_ficheiro_nome", "TEXT"),
+            ("vendas", "receita_ficheiro_caminho", "TEXT"),
             ("medicamentos", "preco_custo", "DOUBLE PRECISION"),
             ("medicamentos", "fornecedor_id", "INTEGER"),
             ("medicamentos", "requer_receita", "INTEGER NOT NULL DEFAULT 0"),
             ("venda_itens", "receita_numero", "TEXT"),
             ("venda_itens", "receita_medico", "TEXT"),
+            ("venda_itens", "receita_id", "INTEGER"),
             ("clientes", "pontos_fidelidade", "INTEGER NOT NULL DEFAULT 0"),
             ("clientes", "latitude", "DOUBLE PRECISION"),
             ("clientes", "longitude", "DOUBLE PRECISION"),

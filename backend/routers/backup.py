@@ -18,6 +18,8 @@ TABELAS_ORDEM = [
     "medicamentos",
     "usuarios",
     "lotes",
+    "receitas_medicas",
+    "receita_itens",
     "vendas",
     "venda_itens",
     "venda_pagamentos",

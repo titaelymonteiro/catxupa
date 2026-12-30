@@ -4,22 +4,24 @@ from .pontos_model import calcular_pontos_ganhos, calcular_desconto
 
 def criar_venda(cliente: str, itens: list, criado_por: str, cliente_id=None,
                 pagamentos: list = None, valor_recebido=None, troco: float = 0,
-                pontos_resgatados: int = 0):
+                pontos_resgatados: int = 0,
+                receita_ficheiro_nome: str = None,
+                receita_ficheiro_caminho: str = None):
     conn = get_connection()
     try:
         total_bruto = round(sum(i["subtotal"] for i in itens), 2)
 
-        # Medicamentos que exigem receita medica tem de vir com o numero da
-        # receita preenchido -- validado aqui, nao so no frontend, porque o
-        # frontend pode ser contornado.
+        # Medicamentos com receita obrigatória exigem ficheiro anexado à venda
+        # (ou número de receita legado). Validado no servidor.
+        tem_ficheiro = bool(receita_ficheiro_nome and receita_ficheiro_caminho)
         for item in itens:
             med = conn.execute(
                 "SELECT nome, requer_receita FROM medicamentos WHERE id = %s",
                 (item["medicamento_id"],),
             ).fetchone()
-            if med and med["requer_receita"] and not (item.get("receita_numero") or "").strip():
+            if med and med["requer_receita"] and not tem_ficheiro and not (item.get("receita_numero") or "").strip():
                 raise ValueError(
-                    f"'{med['nome']}' exige receita médica — preencha o número da receita"
+                    f"'{med['nome']}' exige receita médica — anexe o ficheiro da receita (PDF, PNG ou JPG)"
                 )
 
         # Agregar quantidades por medicamento (o mesmo med pode vir em
@@ -67,22 +69,24 @@ def criar_venda(cliente: str, itens: list, criado_por: str, cliente_id=None,
         cursor = conn.execute(
             """INSERT INTO vendas
                (cliente, cliente_id, total, valor_recebido, troco, criado_por,
-                pontos_ganhos, pontos_resgatados, desconto_pontos)
-               VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+                pontos_ganhos, pontos_resgatados, desconto_pontos,
+                receita_ficheiro_nome, receita_ficheiro_caminho)
+               VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
                RETURNING id""",
             (cliente, cliente_id, total, round(valor_recebido, 2), round(troco, 2), criado_por,
-             pontos_ganhos, pontos_resgatados, desconto_pontos),
+             pontos_ganhos, pontos_resgatados, desconto_pontos,
+             receita_ficheiro_nome, receita_ficheiro_caminho),
         )
         venda_id = cursor.fetchone()["id"]
 
         for item in itens:
             conn.execute(
                 """INSERT INTO venda_itens
-                   (venda_id, medicamento_id, medicamento_nome, quantidade, preco_unitario, subtotal, receita_numero, receita_medico)
-                   VALUES (%s, %s, %s, %s, %s, %s, %s, %s)""",
+                   (venda_id, medicamento_id, medicamento_nome, quantidade, preco_unitario, subtotal, receita_numero, receita_medico, receita_id)
+                   VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)""",
                 (venda_id, item["medicamento_id"], item["medicamento_nome"],
                  item["quantidade"], item["preco_unitario"], item["subtotal"],
-                 item.get("receita_numero"), item.get("receita_medico")),
+                 item.get("receita_numero"), item.get("receita_medico"), item.get("receita_id")),
             )
 
         if pagamentos:
@@ -125,7 +129,12 @@ def listar_vendas():
     conn = get_connection()
     try:
         rows = conn.execute("SELECT * FROM vendas ORDER BY id DESC").fetchall()
-        return [dict(r) for r in rows]
+        saida = []
+        for r in rows:
+            d = dict(r)
+            d.pop("receita_ficheiro_caminho", None)
+            saida.append(d)
+        return saida
     finally:
         conn.close()
 
@@ -147,6 +156,7 @@ def obter_venda(id: int):
         ).fetchall()
 
         result = dict(venda)
+        result.pop("receita_ficheiro_caminho", None)
         result["itens"] = [dict(i) for i in itens]
         result["pagamentos"] = [dict(p) for p in pagamentos]
         result["devolucoes"] = [dict(d) for d in devolucoes]
@@ -160,6 +170,38 @@ def obter_venda(id: int):
             i["qtd_devolvida"] = dev_por_med.get(i["medicamento_id"], 0)
 
         return result
+    finally:
+        conn.close()
+
+
+def obter_ficheiro_venda(venda_id: int):
+    """Obtém metadados e caminho em disco do ficheiro anexado à venda."""
+    conn = get_connection()
+    try:
+        row = conn.execute(
+            "SELECT id, receita_ficheiro_nome, receita_ficheiro_caminho FROM vendas WHERE id = %s",
+            (venda_id,),
+        ).fetchone()
+        return dict(row) if row else None
+    finally:
+        conn.close()
+
+
+def atualizar_ficheiro_venda(venda_id: int, ficheiro_nome: str, ficheiro_caminho: str):
+    """Associa ou substitui o ficheiro anexado numa venda existente, devolvendo o caminho antigo."""
+    conn = get_connection()
+    try:
+        anterior = conn.execute(
+            "SELECT receita_ficheiro_caminho FROM vendas WHERE id = %s", (venda_id,)
+        ).fetchone()
+        if not anterior:
+            return None, False
+        conn.execute(
+            "UPDATE vendas SET receita_ficheiro_nome = %s, receita_ficheiro_caminho = %s WHERE id = %s",
+            (ficheiro_nome, ficheiro_caminho, venda_id),
+        )
+        conn.commit()
+        return anterior["receita_ficheiro_caminho"], True
     finally:
         conn.close()
 
@@ -477,6 +519,7 @@ def auditoria_receitas(inicio: str = None, fim: str = None):
             f"""SELECT
                     vi.id AS item_id, vi.venda_id, vi.medicamento_nome, vi.quantidade,
                     vi.receita_numero, vi.receita_medico,
+                    v.receita_ficheiro_nome,
                     v.cliente, v.criado_em, v.criado_por, v.anulada
                FROM venda_itens vi
                JOIN vendas v ON v.id = vi.venda_id

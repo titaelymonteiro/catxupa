@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receitas - Farmácia CV</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/app.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-brand mb-4">
+            <span class="fs-4">💊 Farmácia CV</span>
+        </div>
+        <ul class="sidebar-nav">
+            <li><a href="dashboard.html"><span class="nav-icon">📊</span> Dashboard</a></li>
+            <li><a href="medicamentos.html"><span class="nav-icon">💊</span> Medicamentos</a></li>
+            <li><a href="fornecedores.html"><span class="nav-icon">🚚</span> Fornecedores</a></li>
+            <li><a href="lotes.html"><span class="nav-icon">📦</span> Lotes</a></li>
+            <li><a href="clientes.html"><span class="nav-icon">🧑‍🤝‍🧑</span> Clientes</a></li>
+            <li><a href="usuarios.html"><span class="nav-icon">👥</span> Utilizadores</a></li>
+            <li><a href="vendas.html"><span class="nav-icon">🛒</span> Vendas</a></li>
+            <li><a href="receitas.html" class="active"><span class="nav-icon">📋</span> Receitas</a></li>
+            <li><a href="relatorios.html"><span class="nav-icon">📈</span> Relatórios</a></li>
+            <li><a href="historico.html"><span class="nav-icon">🕒</span> Histórico</a></li>
+        </ul>
+    </aside>
+
+    <nav class="navbar navbar-dark bg-white shadow-sm main-navbar">
+        <div class="d-flex align-items-center gap-3">
+            <button class="menu-toggle" title="Menu">☰</button>
+            <span class="navbar-brand fw-bold m-0 p-0">📋 Receitas</span>
+        </div>
+        <div>
+            <button class="btn btn-sair btn-sm rounded-pill px-3" onclick="logout()">Sair</button>
+        </div>
+    </nav>
+
+    <div class="container py-4 main-content">
+        <div id="msg" class="alert d-none"></div>
+        <form id="form" class="card card-body mb-4">
+            <h5 class="fw-bold">Nova receita</h5>
+            <div class="row g-2">
+                <div class="col-md-4"><input name="numero" class="form-control" placeholder="Nº da receita" required>
+                </div>
+                <div class="col-md-4"><input name="paciente_nome" class="form-control" placeholder="Paciente" required>
+                </div>
+                <div class="col-md-4"><input name="medico_nome" class="form-control" placeholder="Médico" required>
+                </div>
+                <div class="col-md-4"><label class="small">Data de emissão</label><input type="date" name="data_emissao"
+                        class="form-control" required></div>
+                <div class="col-md-4"><label class="small">Validade (opcional)</label><input type="date"
+                        name="data_validade" class="form-control"></div>
+                <div class="col-md-4"><label class="small">Foto ou PDF</label><input type="file" name="ficheiro"
+                        accept=".pdf,.png,.jpg,.jpeg" class="form-control" required></div>
+            </div>
+            <div id="linhas" class="mt-3"></div>
+            <div class="d-flex gap-2 mt-2">
+                <button type="button" class="btn btn-outline-secondary btn-sm" onclick="novaLinha()">+
+                    Medicamento</button>
+                <button class="btn btn-primary btn-sm">Registar receita</button>
+            </div>
+        </form>
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Nº</th>
+                        <th>Paciente / Médico</th>
+                        <th>Medicamentos</th>
+                        <th>Válida até</th>
+                        <th>Estado</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="tabela"></tbody>
+            </table>
+        </div>
+    </div>
+    <script>
+        const auth = { "Authorization": "Bearer " + localStorage.getItem("token") };
+        const esc = t => String(t ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+        let meds = [];
+
+        function aviso(texto, tipo = "success") {
+            const el = document.getElementById("msg");
+            el.className = `alert alert-${tipo}`;
+            el.innerText = texto;
+        }
+
+        async function api(caminho, opcoes = {}) {
+            const res = await fetch(API_URL + caminho, { ...opcoes, headers: { ...auth, ...opcoes.headers } });
+            if (!res.ok) {
+                const erro = await res.json().catch(() => ({}));
+                aviso(typeof erro.detail === "string" ? erro.detail : "Pedido recusado", "danger");
+                throw new Error(res.status);
+            }
+            return res;
+        }
+
+        function novaLinha() {
+            const div = document.createElement("div");
+            div.className = "row g-2 mb-2 linha";
+            div.innerHTML = `<div class="col-8"><select class="form-select" required><option value="">-- Medicamento --</option>
+                ${meds.map(m => `<option value="${m.id}">${esc(m.nome)}</option>`).join("")}</select></div>
+                <div class="col-4"><input type="number" min="1" class="form-control" placeholder="Quantidade" required></div>`;
+            document.getElementById("linhas").appendChild(div);
+        }
+
+        async function listar() {
+            const lista = await (await api("/receitas")).json();
+            document.getElementById("tabela").innerHTML = lista.map(r => `<tr>
+                <td>${esc(r.numero)}</td>
+                <td>${esc(r.paciente_nome)}<br><small class="text-muted">${esc(r.medico_nome)}</small></td>
+                <td>${r.itens.map(i => `${esc(i.nome)}: ${i.vendido}/${i.quantidade}`).join("<br>")}</td>
+                <td>${esc(r.data_validade)}${r.expirada ? ' <span class="badge bg-secondary">expirada</span>' : ""}</td>
+                <td>${esc(r.estado)}<br><small class="text-muted">${esc(r.motivo_rejeicao)}</small></td>
+                <td class="text-nowrap">
+                    <button class="btn btn-sm btn-outline-primary" onclick="ver(${r.id})">Ver</button>
+                    ${r.estado === "pendente" ? `<button class="btn btn-sm btn-success" onclick="aprovar(${r.id})">Aprovar</button>` : ""}
+                    ${r.estado !== "rejeitada" ? `<button class="btn btn-sm btn-outline-danger" onclick="rejeitar(${r.id})">Rejeitar</button>` : ""}
+                </td></tr>`).join("");
+        }
+
+        async function ver(id) {
+            const blob = await (await api(`/receitas/${id}/ficheiro`)).blob();
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.target = "_blank";
+            a.click();
+        }
+
+        async function aprovar(id) {
+            await api(`/receitas/${id}/aprovar`, { method: "POST" });
+            aviso("Receita aprovada");
+            listar();
+        }
+
+        async function rejeitar(id) {
+            const motivo = prompt("Motivo da rejeição:");
+            if (!motivo) return;
+            await api(`/receitas/${id}/rejeitar`, {
+                method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ motivo })
+            });
+            listar();
+        }
+
+        document.getElementById("form").addEventListener("submit", async e => {
+            e.preventDefault();
+            const dados = new FormData(e.target);
+            if (!dados.get("data_validade")) dados.delete("data_validade");
+            dados.append("itens", JSON.stringify([...document.querySelectorAll(".linha")].map(l => ({
+                medicamento_id: l.querySelector("select").value, quantidade: l.querySelector("input").value
+            }))));
+            await api("/receitas", { method: "POST", body: dados });
+            aviso("Receita registada. Falta a aprovação do administrador.");
+            e.target.reset();
+            document.getElementById("linhas").innerHTML = "";
+            novaLinha();
+            listar();
+        });
+
+        (async () => {
+            meds = (await (await api("/medicamentos")).json()).filter(m => m.requer_receita);
+            novaLinha();
+            listar();
+        })();
+    </script>
+</body>
+
+</html>

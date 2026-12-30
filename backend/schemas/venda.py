@@ -10,6 +10,8 @@ class VendaItemIn(BaseModel):
     subtotal: float
     receita_numero: Optional[str] = None
     receita_medico: Optional[str] = None
+    receita_id: Optional[int] = None
+
 
 class PagamentoIn(BaseModel):
     metodo: str  # "cartao24" | "visa"

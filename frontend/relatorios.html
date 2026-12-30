@@ -441,7 +441,7 @@
                     <td>${r.medicamento_nome}</td>
                     <td>${r.quantidade}</td>
                     <td>${r.cliente}</td>
-                    <td>${r.receita_numero || "—"}</td>
+                    <td>${r.receita_numero || (r.receita_ficheiro_nome ? `📎 ${r.receita_ficheiro_nome}` : "—")}</td>
                     <td>${r.receita_medico || "—"}</td>
                     <td class="small">${r.criado_por}</td>
                     <td>${r.anulada ? '<span class="badge bg-danger">Anulada</span>' : '<span class="badge bg-success">Válida</span>'}</td>

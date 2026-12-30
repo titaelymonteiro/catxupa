@@ -211,6 +211,46 @@ document.addEventListener("DOMContentLoaded", () => {
     if (toggle && sidebar) {
         toggle.addEventListener("click", () => {
             sidebar.classList.toggle("show");
+            document.body.classList.toggle("sidebar-open", sidebar.classList.contains("show"));
+        });
+    }
+
+    // Navegação inferior: aparece apenas em ecrãs pequenos e nas páginas
+    // internas que já possuem a sidebar do backoffice.
+    if (sidebar && !document.querySelector(".bottom-nav")) {
+        const links = [
+            { href: "dashboard.html", icon: "⌂", label: "Início" },
+            { href: "medicamentos.html", icon: "▦", label: "Stock" },
+            { href: "vendas.html", icon: "+", label: "Vendas", primary: true },
+            { href: "historico.html", icon: "◷", label: "Histórico" }
+        ];
+        const currentPage = location.pathname.split("/").pop() || "dashboard.html";
+        const nav = document.createElement("nav");
+        nav.className = "bottom-nav";
+        nav.setAttribute("aria-label", "Navegação principal móvel");
+        nav.innerHTML = links.map(item => `
+            <a href="${item.href}" class="${currentPage === item.href ? "active" : ""} ${item.primary ? "bottom-nav-primary" : ""}">
+                <span class="bottom-nav-icon" aria-hidden="true">${item.icon}</span>
+                <span>${item.label}</span>
+            </a>
+        `).join("") + `
+            <button type="button" class="bottom-nav-more" aria-label="Abrir mais opções">
+                <span class="bottom-nav-icon" aria-hidden="true">⋯</span>
+                <span>Mais</span>
+            </button>`;
+        document.body.appendChild(nav);
+        nav.querySelector(".bottom-nav-more").addEventListener("click", () => {
+            sidebar.classList.toggle("show");
+            document.body.classList.toggle("sidebar-open", sidebar.classList.contains("show"));
+        });
+        document.addEventListener("click", (event) => {
+            if (document.body.classList.contains("sidebar-open") &&
+                !sidebar.contains(event.target) &&
+                !event.target.closest(".menu-toggle") &&
+                !event.target.closest(".bottom-nav-more")) {
+                sidebar.classList.remove("show");
+                document.body.classList.remove("sidebar-open");
+            }
         });
     }
 

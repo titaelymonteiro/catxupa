@@ -600,3 +600,215 @@ h1, h2, h3, h4, h5, h6,
     color: var(--ink-soft);
     font-size: 13px;
 }
+
+
+/* ══════════════════════════════════════════════════════════════════════
+   MOBILE FIRST — navegação e componentes adaptados a telemóveis
+   ══════════════════════════════════════════════════════════════════════ */
+
+html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 76px;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+/* O conteúdo ocupa toda a largura disponível em dispositivos móveis. */
+@media (max-width: 880px) {
+    .sidebar {
+        width: min(290px, 86vw);
+        height: 100dvh;
+        padding: 18px 14px;
+        box-shadow: 12px 0 32px rgba(2, 6, 23, .18);
+        z-index: 1200;
+    }
+
+    body.sidebar-open::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, .42);
+        z-index: 1100;
+    }
+
+    .main-navbar {
+        margin-left: 0 !important;
+        min-height: 60px;
+        padding: 10px 15px;
+        gap: 10px;
+    }
+
+    .main-navbar > div {
+        min-width: 0;
+    }
+
+    .main-navbar .navbar-brand {
+        font-size: 1rem;
+        white-space: nowrap;
+    }
+
+    .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        background: var(--paper);
+        flex: 0 0 auto;
+    }
+
+    .main-content {
+        width: 100%;
+        max-width: 100%;
+        margin-left: 0 !important;
+        padding: 18px 14px calc(104px + env(safe-area-inset-bottom)) !important;
+    }
+
+    .main-content.container {
+        max-width: 100%;
+    }
+
+    .card-box {
+        padding: 16px;
+        border-radius: 14px;
+        margin-bottom: 16px;
+    }
+
+    .stat-card {
+        height: 100%;
+        min-height: 104px;
+        padding: 14px;
+        border-radius: 13px;
+    }
+
+    .stat-card .stat-label {
+        font-size: .68rem;
+        line-height: 1.35;
+    }
+
+    .stat-card .stat-value {
+        font-size: clamp(1.05rem, 5vw, 1.4rem);
+        overflow-wrap: anywhere;
+    }
+
+    .row {
+        --bs-gutter-x: .7rem;
+        --bs-gutter-y: .7rem;
+    }
+
+    .form-control, .form-select, .btn {
+        min-height: 44px;
+        font-size: 16px;
+    }
+
+    .btn-sm {
+        min-height: 38px;
+        font-size: .875rem;
+    }
+
+    .table-responsive {
+        border-radius: 10px;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .table {
+        font-size: .82rem;
+        white-space: nowrap;
+    }
+
+    .modal-dialog {
+        margin: 10px;
+    }
+
+    .modal-content {
+        border-radius: 16px;
+    }
+
+    .sino-painel {
+        position: fixed;
+        top: 66px;
+        left: 12px;
+        right: 12px;
+        width: auto;
+        max-width: none;
+    }
+}
+
+/* Barra inferior comum a todas as páginas internas. */
+.bottom-nav {
+    display: none;
+}
+
+@media (max-width: 880px) {
+    .bottom-nav {
+        position: fixed;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        align-items: center;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 1000;
+        min-height: 66px;
+        padding: 7px 5px calc(7px + env(safe-area-inset-bottom));
+        background: var(--card);
+        border-top: 1px solid var(--line);
+        box-shadow: 0 -5px 20px rgba(15, 23, 42, .06);
+    }
+
+    .bottom-nav a, .bottom-nav button {
+        min-width: 0;
+        min-height: 48px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2px;
+        border: 0;
+        background: transparent;
+        color: var(--ink-muted);
+        text-decoration: none;
+        font: 500 .65rem var(--sans);
+        padding: 3px 1px;
+    }
+
+    .bottom-nav-icon {
+        display: grid;
+        place-items: center;
+        width: 27px;
+        height: 25px;
+        font-size: 1.35rem;
+        line-height: 1;
+    }
+
+    .bottom-nav a.active, .bottom-nav button:focus-visible {
+        color: var(--teal);
+        font-weight: 700;
+    }
+
+    .bottom-nav .bottom-nav-primary .bottom-nav-icon {
+        width: 34px;
+        height: 34px;
+        margin-top: -13px;
+        border-radius: 12px;
+        background: var(--teal);
+        color: #fff;
+        box-shadow: 0 4px 10px rgba(15, 118, 110, .24);
+    }
+}
+
+@media (max-width: 380px) {
+    .main-content { padding-left: 10px !important; padding-right: 10px !important; }
+    .card-box { padding: 13px; }
+    .stat-card { padding: 11px; }
+    .bottom-nav a, .bottom-nav button { font-size: .6rem; }
+}
+
+/* Sem sombra quando o menu está escondido. */
+@media (max-width: 880px) {
+    .sidebar:not(.show) { box-shadow: none; }
+}

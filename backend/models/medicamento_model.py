@@ -48,6 +48,8 @@ def atualizar_medicamento(id, nome, preco, estoque, validade, categoria, preco_c
 def deletar_medicamento(id):
     conn = get_connection()
     try:
+        if conn.execute("SELECT 1 FROM receita_itens WHERE medicamento_id = %s", (id,)).fetchone():
+            raise ValueError("Este medicamento consta em receitas e não pode ser apagado")
         conn.execute("DELETE FROM medicamentos WHERE id = %s", (id,))
         conn.commit()
     finally:

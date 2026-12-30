@@ -12,7 +12,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from .models.db import init_db
 from .routers import (
     alertas, auth, backup, clientes, dashboard, exportacao, fornecedores,
-    logs, lotes, medicamentos, notificacoes, pedidos, portal, relatorios,
+    logs, lotes, medicamentos, notificacoes, pedidos, portal, receitas, relatorios,
     usuarios, vendas,
 )
 
@@ -35,6 +35,6 @@ app.add_middleware(
 for modulo_router in (
     auth, portal, pedidos, notificacoes, alertas, exportacao, backup,
     dashboard, medicamentos, fornecedores, lotes, usuarios, vendas,
-    clientes, relatorios, logs,
+    clientes, relatorios, logs, receitas,
 ):
     app.include_router(modulo_router.router)

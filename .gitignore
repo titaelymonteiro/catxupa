@@ -3,8 +3,9 @@
 *.env
 !.env.example
 
-# Base de dados local (recriada automaticamente por init_db())
+# Base de dados local e uploads
 backend/models/farmacia.db
+backend/uploads/
 *.db
 *.sqlite3
 
@@ -24,3 +25,15 @@ venv/
 # Sistema
 .DS_Store
 Thumbs.db
+
+# Ambientes virtuais Python
+venv/
+venv_novo/
+.venv/
+
+# Cache Python
+__pycache__/
+*.py[cod]
+
+# Ficheiros temporários
+*.log
